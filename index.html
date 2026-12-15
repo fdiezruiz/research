@@ -207,23 +207,31 @@
   }
   .highlight-box .credential-list{margin:0;}
   .stat-row{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
     margin:22px 0 0;
   }
   .stat{
     background:var(--surface);
     border:1px solid var(--border);
-    border-radius:6px;
+    border-radius:8px;
     box-shadow:0 8px 24px -12px rgba(32,27,18,0.22), 0 2px 6px rgba(32,27,18,0.06);
-    padding:16px 20px;
-    min-width:130px;
-    flex:1 1 130px;
+    padding:18px 20px;
+    cursor:default;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    will-change:transform;
   }
+  .stat:hover{
+    transform:translateY(-5px);
+    border-color:var(--accent);
+    box-shadow:0 16px 32px -14px rgba(32,27,18,0.3), 0 4px 10px rgba(32,27,18,0.1);
+  }
+  .stat.highlight{border-color:var(--accent-2);}
+  .stat.highlight:hover{border-color:var(--accent-2);}
   .stat .stat-num{
     font-family:"Fraunces",serif;
-    font-size:1.5rem;
+    font-size:1.6rem;
     color:var(--accent);
     display:block;
     line-height:1.2;
@@ -231,6 +239,11 @@
   .stat .stat-label{
     font-size:0.8rem;
     color:var(--text-muted);
+    margin-top:4px;
+    display:block;
+  }
+  @media (max-width:640px){
+    .stat-row{grid-template-columns:repeat(2, 1fr);}
   }
   .credential-list{
     margin:26px 0 0;
@@ -415,6 +428,7 @@
       <p class="lead">Investigador Principal del equipo ERLA (Education, Regulated Learning &amp; Assessment), mis líneas de trabajo giran en torno al liderazgo, la gestión de personas y el comportamiento organizacional, con especial interés en el relevo generacional, la inteligencia emocional y el bienestar docente. Colaboro habitualmente con medios de divulgación como The Conversation y el World Economic Forum.</p>
       <div class="highlight-box">
         <ul class="credential-list">
+          <li>Profesor Titular de la Universidad de Deusto</li>
           <li>Director de la Agencia para la Promoción y Gestión de la Investigación (DEIKER-OTRI) y de Publicaciones, Universidad de Deusto (2004–2023)</li>
           <li>Director Adjunto de la Fundación Deusto (2002–2024)</li>
           <li>Fundador de la incubadora de empresas de base tecnológica DeustoKabi y director del programa de emprendizaje INGENIO</li>
@@ -424,19 +438,32 @@
       </div>
 
       <div class="stat-row">
-        <div class="stat">
-          <span class="stat-num">860+</span>
-          <span class="stat-label">Citas en Google Scholar</span>
+        <div class="stat highlight">
+          <span class="stat-num">49</span>
+          <span class="stat-label">artículos científicos</span>
         </div>
         <div class="stat">
-          <span class="stat-num">50+</span>
-          <span class="stat-label">Comunicaciones en congresos</span>
+          <span class="stat-num">48</span>
+          <span class="stat-label">capítulos de libro</span>
         </div>
         <div class="stat">
-          <span class="stat-num">20+</span>
-          <span class="stat-label">Proyectos de investigación</span>
+          <span class="stat-num">16</span>
+          <span class="stat-label">libros publicados</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">36</span>
+          <span class="stat-label">proyectos de investigación · 21 como IP</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">76</span>
+          <span class="stat-label">congresos y comunicaciones</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">102</span>
+          <span class="stat-label">artículos de divulgación</span>
         </div>
       </div>
+      <p class="muted" style="margin-top:14px;">860+ citas en Google Scholar</p>
 
       <p class="muted" style="margin-top:32px;">Perfiles científicos</p>
       <ul class="profile-links">
