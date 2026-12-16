@@ -373,6 +373,14 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
   }
+  /* Cuartiles de revista: sección Artículos científicos */
+  #articulos .journal-ranking{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:7px;font-size:0.78rem;color:var(--text-muted);}
+  #articulos .journal-quartile{display:inline-flex;align-items:center;justify-content:center;min-width:2.55em;padding:1px 8px;border:1px solid;border-radius:100px;font-weight:700;text-decoration:none;}
+  #articulos .journal-quartile:hover{text-decoration:underline;}
+  #articulos .journal-quartile:focus-visible{outline:2px solid var(--heading);outline-offset:3px;}
+  #articulos .journal-quartile.q1{color:#175443;background:#e8f4ec;border-color:#accdbd;}
+  #articulos .journal-quartile.q2{color:#234c70;background:#eaf1fa;border-color:#b4cadf;}
+  #articulos .journal-note{font-size:0.82rem;color:var(--text-muted);margin:0 0 22px;}
 </style>
 </head>
 <body>
@@ -814,6 +822,7 @@
       <p class="eyebrow">Publicaciones</p>
       <h2 class="title">Artículos científicos</h2>
       <p class="lead" style="font-size:0.98rem;">49 artículos publicados entre 1996 y 2026 en revistas indexadas en JCR, Scopus y Dialnet, con más de 860 citas en Google Scholar.</p>
+      <p class="journal-note">Los distintivos indican el cuartil de la revista en JCR 2025, no el del año de publicación del artículo. Cada distintivo enlaza a su fuente.</p>
       <div class="entries">
 
         <div class="year-group">
@@ -857,6 +866,7 @@
           <p class="year-label">2025</p>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.3390/admsci15020040" target="_blank" rel="noopener">Igoa-Iraola, E., Díez Ruiz, F., &amp; Campos Granados, J. A. (2025). An Analysis of the Generational Succession Procedures for Retaining Organizational Knowledge in Companies Within the Basque Autonomous Community (Spain). Administrative Sciences, 15(2), 40.</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q2" href="https://www.mdpi.com/journal/admsci" target="_blank" rel="noopener" aria-label="Q2 en JCR 2025: Management. Consultar la fuente">Q2</a><span>JCR 2025 · Management</span></div>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://ow.ly/Um3o50USaRI" target="_blank" rel="noopener">Dolan, S., Martínez-Morán, P.C., &amp; Díez, F. (2025). Las megatendencias de Recursos Humanos que se aproximan: ¿Sueñan los directivos con empleados eléctricos? Capital Humano, 405, 1-5.</a></p>
@@ -875,6 +885,7 @@
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.3390/systems13070497" target="_blank" rel="noopener">Igoa-Iraola, E., Díez, F., &amp; Román, J. M. (2025). Relationships Between Generational Handover Protocols, Knowledge Transfer Behavior, and Key Organizational Outcomes. Systems, 13(7), 497.</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q1" href="https://www.mdpi.com/news/17249" target="_blank" rel="noopener" aria-label="Q1 en JCR 2025: Social Sciences, Interdisciplinary. Consultar la fuente">Q1</a><span>JCR 2025 · Social Sciences, Interdisciplinary</span></div>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://ow.ly/rxTW50XmhHg" target="_blank" rel="noopener">Martínez-Morán, P.C., &amp; Díez, F. (2025). Del edicto de Felipe II a las 32,1 horas semanales de Países Bajos: los desafíos del tiempo de trabajo. Capital Humano, 413, 1-7.</a></p>
@@ -894,9 +905,11 @@
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.3390/systems12050168" target="_blank" rel="noopener">Martínez-Morán, P.C., Díez, F., Solabarrieta, J., Fernández-Rico, J.M., &amp; Igoa-Iraola, E. (2024). Talent management digitalization and the company size as a catalyst. Systems, 12(5), 168.</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q1" href="https://www.mdpi.com/news/17249" target="_blank" rel="noopener" aria-label="Q1 en JCR 2025: Social Sciences, Interdisciplinary. Consultar la fuente">Q1</a><span>JCR 2025 · Social Sciences, Interdisciplinary</span></div>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.3390/su16135415" target="_blank" rel="noopener">Serrano, B., Moreno, A., Díez, F., &amp; Igoa-Iraola, E. (2024). Analysis of Brand Positioning in Online Course Companies to Change Consumption Patterns-A Case Study in the Personal Wellbeing Sector. Sustainability, 16(13), 5415.</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q2" href="https://www.mdpi.com/journal/sustainability" target="_blank" rel="noopener" aria-label="Q2 en JCR 2025: Environmental Studies. Consultar la fuente">Q2</a><span>JCR 2025 · Environmental Studies</span></div>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://hdl.handle.net/20.500.14454/5373" target="_blank" rel="noopener">Dolan, S., Martínez-Morán, P.C., &amp; Díez, F. (2024). La gestión de personas y los recursos humanos en el siglo XXI: cambio de paradigma, roles emergentes, amenazas y oportunidades. Capital Humano, 399, 1-11.</a></p>
@@ -925,9 +938,11 @@
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.3389/feduc.2023.1140905" target="_blank" rel="noopener">Díez, F., Martínez-Morán, P.C. &amp; Aurrekoetxea-Casaus, M. (2023). The learning process to become a military leader: born, background and lifelong learning. Frontiers in Education, 8, 8:1140905.</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q1" href="https://www.frontiersin.org/about/impact" target="_blank" rel="noopener" aria-label="Q1 en JCR 2025: Mejor cuartil publicado. Consultar la fuente">Q1</a><span>JCR 2025 · Mejor cuartil publicado</span></div>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.1080/02602938.2023.2286432" target="_blank" rel="noopener">OCampo, C., Panadero, E., Zamorano, D., Sánchez-Iglesias, D., &amp; Díez, F. (2023). The effects of gender and training on peer feedback characteristics. Assessment &amp; Evaluation in Higher Education, 49(4), 539-555.</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q1" href="https://www.tandfonline.com/action/journalInformation?journalCode=caeh20" target="_blank" rel="noopener" aria-label="Q1 en JCR 2025: Mejor cuartil publicado. Consultar la fuente">Q1</a><span>JCR 2025 · Mejor cuartil publicado</span></div>
           </div>
         </div>
 
@@ -935,15 +950,18 @@
           <p class="year-label">2022</p>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.3389/fpsyg.2022.826828" target="_blank" rel="noopener">Panadero, E., Fraile, J., Pinedo, L., Rodríguez-Hernández, C., Balerdi, E., &amp; Díez, F. (2022). Teachers' wellbeing, emotions, and motivation during emergency remote teaching due to COVID-19. Frontiers in Psychology, 13:826828.</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q1" href="https://www.frontiersin.org/about/impact" target="_blank" rel="noopener" aria-label="Q1 en JCR 2025: Mejor cuartil publicado. Consultar la fuente">Q1</a><span>JCR 2025 · Mejor cuartil publicado</span></div>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.1080/0969594X.2022.2067123" target="_blank" rel="noopener">Panadero, E., Fraile, J., Pinedo, L., Rodríguez-Hernández, C., &amp; Díez, F. (2022). Changes in classroom assessment practices during emergency remote teaching due to COVID-19. Assessment in Education: Principles, Policy &amp; Practice, 29(3), 1-22.</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q1" href="https://www.tandfonline.com/action/journalInformation?journalCode=CAIE&amp;show=aimsScope" target="_blank" rel="noopener" aria-label="Q1 en JCR 2025: Mejor cuartil publicado. Consultar la fuente">Q1</a><span>JCR 2025 · Mejor cuartil publicado</span></div>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.3390/ijerph191710782" target="_blank" rel="noopener">Fuentes, F., Moreno, A., &amp; Díez, F. (2022). The Usability of ICTs in People with Visual Disabilities: A Challenge in Spain. International Journal of Environmental Research and Public Health, 19(17), 10782.</a></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.1080/02602938.2022.2130167" target="_blank" rel="noopener">OCampo, J.C., Panadero, E., &amp; Díez, F. (2022). Are men and women really different? The effects of gender and training on peer scoring and perceptions of peer assessment. Assessment &amp; Evaluation in Higher Education, 48(6), 760-776.</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q1" href="https://www.tandfonline.com/action/journalInformation?journalCode=caeh20" target="_blank" rel="noopener" aria-label="Q1 en JCR 2025: Mejor cuartil publicado. Consultar la fuente">Q1</a><span>JCR 2025 · Mejor cuartil publicado</span></div>
           </div>
         </div>
 
@@ -951,6 +969,7 @@
           <p class="year-label">2021</p>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.3390/su13042264" target="_blank" rel="noopener">Martínez-Morán, P.C., Fernández-Rico, J.M., Diez-Ruiz, F., &amp; Solabarrieta, J. (2021). The digital transformation of the talent management process: A Spanish Business Case. Sustainability, 13(4), 2264;</a></p>
+            <div class="journal-ranking"><a class="journal-quartile q2" href="https://www.mdpi.com/journal/sustainability" target="_blank" rel="noopener" aria-label="Q2 en JCR 2025: Environmental Studies. Consultar la fuente">Q2</a><span>JCR 2025 · Environmental Studies</span></div>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="http://hdl.handle.net/11531/54788" target="_blank" rel="noopener">Díez, F. &amp; Martínez-Morán, P.C. (2021). Liderazgo en las FAS. Revista española de Defensa, 381, 26-27.</a></p>
