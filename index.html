@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fernando Díez Ruiz, profesor titular de la Universidad de Deusto. Docencia, libros, publicaciones y proyectos sobre liderazgo, gestión de personas y educación.">
 <title>Fernando Díez Ruiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -395,11 +396,39 @@
   .profile-text{display:grid;min-width:0;gap:1px;}
   .profile-links .url{overflow-wrap:anywhere;}
   @media(max-width:860px){.profile-links{grid-template-columns:minmax(0,1fr);}}
+  /* Docencia y navegación */
+  .teaching-group{margin-top:26px;}
+  .teaching-group-title{margin:0 0 11px;font-size:1.15rem;line-height:1.3;}
+  .teaching-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0;}
+  .teaching-card{min-width:0;padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;display:flex;flex-direction:column;align-items:flex-start;}
+  .teaching-name{font-family:inherit;font-size:0.99rem;font-weight:650;line-height:1.4;margin:0 0 8px;color:var(--heading);overflow-wrap:anywhere;}
+  .teaching-module{margin:0 0 8px;padding:3px 8px;border-radius:4px;background:var(--surface-2);color:var(--accent-2);font-weight:600;font-size:0.82rem;}
+  .teaching-org{font-size:0.82rem;color:var(--text-muted);margin:auto 0 0;}
+  .skip-link{position:fixed;top:8px;left:8px;z-index:10;transform:translateY(calc(-100% - 12px));padding:10px 14px;background:var(--surface);border:1px solid var(--accent-2);border-radius:6px;}
+  .skip-link:focus{transform:none;}
+  a:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;}
+  .text-link{text-underline-offset:0.18em;}
+  @media(min-width:861px){
+    .sidebar{overflow-y:auto;}
+    .sidebar-foot{flex-shrink:0;}
+  }
+  @media(max-width:860px){
+    nav.toc{flex-wrap:wrap;gap:6px;}
+    nav.toc a{padding:7px 10px;border:1px solid var(--border);border-radius:5px;line-height:1.35;white-space:normal;}
+    nav.toc a.active{background:var(--surface-2);border:1px solid var(--accent);}
+  }
+  @media(max-width:570px){
+    .teaching-grid{grid-template-columns:minmax(0,1fr);}
+    .teaching-card{padding:14px 16px;}
+    section{padding-bottom:44px;margin-bottom:44px;}
+    .stat{padding:14px 12px;}
+  }
 </style>
 </head>
 <body>
 
-<div class="layout">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="layout" id="inicio">
 
   <aside class="sidebar">
     <div>
@@ -409,8 +438,9 @@
       <p class="tagline">Liderazgo, recursos humanos y comportamiento organizacional</p>
     </div>
 
-    <nav class="toc" id="toc">
-      <a href="#bio">Bio</a>
+    <nav class="toc" id="toc" aria-label="Secciones de la página">
+      <a href="#bio">Sobre mí</a>
+      <a href="#docencia">Docencia</a>
       <a href="#libros">Libros</a>
       <a href="#capitulos">Capítulos de libro</a>
       <a href="#articulos">Artículos científicos</a>
@@ -441,12 +471,12 @@
     </div>
   </aside>
 
-  <main>
+  <main id="contenido" tabindex="-1">
 
     <section id="bio">
       <p class="eyebrow">Bienvenida</p>
       <h2 class="title">Sobre mí</h2>
-      <p class="lead">Doctor en Educación, MBA-Executive y licenciado en Psicología y Pedagogía por la Universidad de Deusto. Profesor Titular en la Facultad de Educación y Deporte, donde imparte docencia en la Escuela de Doctorado y en los másteres de Recursos Humanos de Deusto Business School y de ICADE Business School (Universidad Pontificia Comillas, Madrid).</p>
+      <p class="lead">Doctor en Educación, MBA-Executive y licenciado en Psicología y Pedagogía por la Universidad de Deusto. Profesor Titular en la Facultad de Educación y Deporte, donde imparte docencia en la Escuela de Doctorado y en los másteres de Recursos Humanos de Deusto Business School y de ICADE Business School (Universidad Pontificia Comillas, Madrid). <a class="text-link" href="#docencia">Ver programas de docencia</a>.</p>
       <p class="lead">Investigador Principal del equipo ERLA (Education, Regulated Learning &amp; Assessment), mis líneas de trabajo giran en torno al liderazgo, la gestión de personas y el comportamiento organizacional, con especial interés en el relevo generacional, la inteligencia emocional y el bienestar docente. Colaboro habitualmente con medios de divulgación como The Conversation y el World Economic Forum.</p>
       <div class="highlight-box">
         <ul class="credential-list">
@@ -504,6 +534,50 @@
         <li><a href="https://orcid.org/0000-0002-7522-5189" target="_blank" rel="noopener"><img class="profile-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAABXUlEQVR42u2WP0jDUBCHP/8gCEWqiCAI6uAiCE0m69LObh2bJYqrBXdXHQXBWWyXOLq5idWh1SVxkII4aKGDiEiVToLg8oppxLZpTONw3/Z493v55d4d90AQBEEQhCgZCHqAZSfXABNIe7aKQMHQy/lIDFp2cg44ARIdQm+AjKGXH3v5zmAAcw6QyGollqY3eHmv/xaeAByl6Y9Blbm4j/i40oR/xarmjpprd+Ymx749jwzF+PhseOXrfmtyuIefMt2LXKrC7dMh53d7ZLVSS2Dt7ZLr6o7bqAnkw77idLvNg4tFjp0Vzu43GR9dQJ/Z6lr7lzXYkeeGzVV1l/mJ1UDnhGawaTIooRqciumRGCx2a255dpuH11Pf2qBdXGhX7LlUpaWL7dq+Vxv+qLPspNPFiPsx8gy9rPWrBjNA3Ud8XWn60yRq8GvqIdAxc4DW62Ph3z+3BEEQBEGIli/tEWNRPO/wEAAAAABJRU5ErkJggg==" width="20" height="20" alt="" aria-hidden="true"><span class="profile-text"><span class="plat">ORCID</span><span class="url">orcid.org</span></span></a></li>
         <li><a href="https://web.comillas.edu/profesor/fdiez" target="_blank" rel="noopener"><img class="profile-icon" src="data:image/png;base64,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" width="20" height="20" alt="" aria-hidden="true"><span class="profile-text"><span class="plat">Comillas · Perfil docente</span><span class="url">comillas.edu</span></span></a></li>
       </ul>
+    </section>
+
+    <section id="docencia" aria-labelledby="docencia-titulo">
+      <p class="eyebrow">Actividad académica</p>
+      <h2 class="title" id="docencia-titulo">Docencia</h2>
+      <p class="lead" style="font-size:0.98rem;">Imparto clases de comportamiento organizacional, gestión emocional, liderazgo y desarrollo del talento en másteres y otros programas de formación.</p>
+      <div class="teaching-group">
+        <h3 class="teaching-group-title">Másteres y Executive MBA</h3>
+        <ul class="teaching-grid">
+          <li class="teaching-card">
+            <h4 class="teaching-name">Executive MBA (EMBA)</h4>
+            <p class="teaching-module">Organizational Behaviour</p>
+            <p class="teaching-org">Deusto Business School</p>
+          </li>
+          <li class="teaching-card">
+            <h4 class="teaching-name">Máster Universitario en Recursos Humanos</h4>
+            <p class="teaching-module">Gestión emocional</p>
+            <p class="teaching-org">Deusto Business School</p>
+          </li>
+          <li class="teaching-card">
+            <h4 class="teaching-name">Máster Universitario en Relaciones Internacionales y Diplomacia Empresarial</h4>
+            <p class="teaching-module">Leadership</p>
+            <p class="teaching-org">Universidad de Deusto</p>
+          </li>
+          <li class="teaching-card">
+            <h4 class="teaching-name">Master in Talent Management</h4>
+            <p class="teaching-module">Training and Development</p>
+            <p class="teaching-org">Advantere School of Management</p>
+          </li>
+        </ul>
+      </div>
+      <div class="teaching-group">
+        <h3 class="teaching-group-title">Programas de liderazgo</h3>
+        <ul class="teaching-grid">
+          <li class="teaching-card">
+            <h4 class="teaching-name">Curso Líderes</h4>
+            <p class="teaching-org">Universidad de Deusto</p>
+          </li>
+          <li class="teaching-card">
+            <h4 class="teaching-name">Programa de formación en liderazgo ignaciano</h4>
+            <p class="teaching-org">Jesuitas · Provincia de España</p>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section id="libros">
@@ -2033,6 +2107,7 @@
 
       <footer>
         Página elaborada a partir de fuentes públicas (Universidad de Deusto, Dialnet, Google Scholar, The Conversation). Si detectas algún dato desactualizado o quieres ampliar cualquier sección, dímelo y lo corrijo.
+        <p><a class="text-link" href="#inicio">Volver al inicio ↑</a></p>
       </footer>
     </section>
 
@@ -2046,9 +2121,16 @@
     let idx = 0;
     const y = window.scrollY + 120;
     sections.forEach((s,i)=>{ if(s && s.offsetTop <= y) idx = i; });
-    links.forEach((l,i)=> l.classList.toggle('active', i===idx));
+    links.forEach((l,i)=>{
+      const current = i === idx;
+      l.classList.toggle('active', current);
+      if (current) l.setAttribute('aria-current', 'location');
+      else l.removeAttribute('aria-current');
+    });
   }
   document.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('hashchange', onScroll);
+  window.addEventListener('resize', onScroll);
   onScroll();
 </script>
 
