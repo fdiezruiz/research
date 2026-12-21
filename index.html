@@ -423,6 +423,52 @@
     section{padding-bottom:44px;margin-bottom:44px;}
     .stat{padding:14px 12px;}
   }
+
+  .sidebar .avatar,.sidebar .role,.sidebar .tagline{display:none}
+  .sidebar .nav-title{font-size:1.28rem;margin:0 0 15px}
+  .preview-menu{flex:1}
+  .preview-menu summary{display:none}
+  .sidebar{padding-top:45px}
+  .portada{max-width:740px;padding:0 0 42px;margin-bottom:42px}
+  .portada .intro{padding:clamp(23px,4vw,36px);background:#f8f6f0;border:1px solid #e2d9c2;border-radius:20px;display:grid;grid-template-columns:1fr 104px;gap:14px 24px;align-items:center}
+  .portada .sello,.portada .tipo{font-size:.71rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#755824;margin:0 0 8px}
+  .portada .nombre{font-size:clamp(2rem,4.2vw,3rem);line-height:1.04;margin:0 0 12px;font-weight:600}
+  .portada .frase{margin:0;color:#494334;grid-column:1/-1;max-width:46ch;font-size:.98rem}
+  .portada .retrato{width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #d8ccac}
+  .portada .acciones{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+  .portada .acciones a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #aeb8c2;border-radius:8px;text-decoration:none;color:#1f3d63;font-weight:600;font-size:.84rem;background:#fff}
+  .portada .acciones a:first-child{background:#1f3d63;color:#fff;border-color:#1f3d63}
+  .portada .acciones a:hover{text-decoration:underline}
+  .portada .destacados{margin-top:24px}
+  .portada .destacados h2{margin:0 0 12px;font-size:1.55rem}
+  .portada .libro{display:grid;grid-template-columns:6px 1fr;gap:16px;background:#1f3d63;color:white;border-radius:14px;padding:18px 22px;align-items:stretch}
+  .portada .libro::before{content:"";background:#d6b77a;border-radius:10px}
+  .portada .libro .tipo{color:#f0d7a4}
+  .portada .libro h3{margin:0;color:white;font-size:1.45rem;line-height:1.17}
+  .portada .libro p:not(.tipo){margin:5px 0 8px;color:#e3eaf0;font-size:.9rem}
+  .portada .libro a{color:white;font-size:.86rem;text-underline-offset:3px}
+  .portada .seleccion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .portada .seleccion a{color:#1f3d63;background:#fff;border:1px solid #e2d9c2;border-radius:11px;padding:12px 14px;text-decoration:none;line-height:1.3}
+  .portada .seleccion a:hover{text-decoration:underline}
+  .portada .seleccion .tipo{display:block;margin-bottom:5px}
+  .portada .seleccion strong{font-size:.96rem}
+  @media(max-width:860px){
+    .sidebar{padding:12px 18px !important}
+    .sidebar .role,.sidebar .tagline,.sidebar-foot{display:none}
+    .sidebar .nav-title{display:none}
+    .preview-menu summary{display:list-item;cursor:pointer;color:#1f3d63;font-size:.88rem;font-weight:600;min-height:40px;padding:8px 0}
+    .preview-menu[open] nav{padding-top:6px}
+    .sidebar nav.toc{margin-bottom:0;padding-bottom:0}
+    main{padding-top:24px}
+  }
+  @media(max-width:520px){
+    .portada .intro{grid-template-columns:1fr 62px;gap:14px 10px;padding:20px 16px}
+    .portada .nombre{font-size:1.9rem}
+    .portada .frase{font-size:.9rem;grid-column:1/-1}
+    .portada .retrato{width:62px;height:62px;align-self:start}
+    .portada .acciones a{padding:7px 10px;font-size:.8rem}
+    .portada .seleccion{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -433,11 +479,12 @@
   <aside class="sidebar">
     <div>
       <img class="avatar" src="foto.jpg" alt="Fernando Díez Ruiz">
-      <h1>Fernando Díez Ruiz</h1>
+      <p class="serif nav-title">Explorar la web</p>
       <p class="role">Universidad de Deusto</p>
       <p class="tagline">Liderazgo, recursos humanos y comportamiento organizacional</p>
     </div>
 
+    <details class="preview-menu" open><summary>Secciones</summary>
     <nav class="toc" id="toc" aria-label="Secciones de la página">
       <a href="#bio">Sobre mí</a>
       <a href="#docencia">Docencia</a>
@@ -448,6 +495,7 @@
       <a href="#congresos">Congresos</a>
       <a href="#proyectos">Proyectos de investigación</a>
     </nav>
+    </details>
 
     <div class="sidebar-foot">
       <a href="https://scholar.google.es/citations?user=rEENA14AAAAJ&hl=es" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
@@ -472,6 +520,38 @@
   </aside>
 
   <main id="contenido" tabindex="-1">
+
+
+    <section class="portada" aria-label="Presentación">
+      <div class="intro">
+        <div>
+          <p class="sello">Profesor titular · Universidad de Deusto</p>
+          <h1 class="nombre">Fernando Díez Ruiz</h1>
+        </div>
+        <img class="retrato" src="foto.jpg" alt="Retrato de Fernando Díez Ruiz" width="104" height="104">
+        <p class="frase">Investigo y enseño sobre liderazgo, gestión de personas y comportamiento organizacional.</p>
+        <div class="acciones">
+          <a href="#articulos">Publicaciones</a>
+          <a href="#docencia">Docencia</a>
+          <a href="mailto:fdiez@deusto.es">Contacto</a>
+        </div>
+      </div>
+      <div class="destacados">
+        <h2>Destacados</h2>
+        <article class="libro">
+          <div>
+            <p class="tipo">Próximo libro · Plataforma Editorial</p>
+            <h3>Liderazgo silencioso</h3>
+            <p>El poder de influir sin hacer ruido</p>
+            <a href="https://www.plataformaeditorial.com/libro/11164-liderazgo-silencioso">Ver ficha del libro ↗</a>
+          </div>
+        </article>
+        <div class="seleccion">
+          <a href="https://doi.org/10.1108/LODJ-09-2025-0851"><span class="tipo">Artículo científico</span><strong>El liderazgo silencioso de Amancio Ortega ↗</strong></a>
+          <a href="https://doi.org/10.64628/AAO.jhqs6n9r3"><span class="tipo">The Conversation</span><strong>Cuando el silencio no significa que se lidere bien ↗</strong></a>
+        </div>
+      </div>
+    </section>
 
     <section id="bio">
       <p class="eyebrow">Bienvenida</p>
@@ -503,8 +583,8 @@
           <span class="stat-label">libros publicados</span>
         </div>
         <div class="stat">
-          <span class="stat-num">36</span>
-          <span class="stat-label">proyectos de investigación · 21 como IP</span>
+          <span class="stat-num">34</span>
+          <span class="stat-label">proyectos de investigación</span>
         </div>
         <div class="stat">
           <span class="stat-num">76</span>
@@ -2108,6 +2188,12 @@
 </div>
 
 <script>
+  const menu = document.querySelector('.preview-menu');
+  const smallScreen = window.matchMedia('(max-width:860px)');
+  function setMenu(e){menu.open=!e.matches;}
+  setMenu(smallScreen);
+  smallScreen.addEventListener('change',setMenu);
+  menu.addEventListener('click',e=>{if(smallScreen.matches && e.target.closest('a')) menu.open=false;});
   const links = document.querySelectorAll('#toc a');
   const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
   function onScroll(){
