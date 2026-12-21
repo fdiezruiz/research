@@ -814,7 +814,7 @@
             <button type="button" class="publication-button publication-clear">Limpiar filtros</button>
           </div>
         </form>
-        <ol class="publication-results" aria-label="Resultados"></ol>
+        <ol class="publication-results" aria-label="Resultados" hidden></ol>
         <button type="button" class="publication-button publication-more" hidden>Ver más resultados</button>
       </div>
       <p class="publication-browse">Ver listados completos: <a href="#libros">Libros</a> · <a href="#capitulos">Capítulos</a> · <a href="#articulos">Artículos científicos</a> · <a href="#difusion">Difusión</a>.</p>
@@ -2898,10 +2898,17 @@
     }
     function refresh(){
       const words=normalize(query.value).split(' ').filter(Boolean);
+      const active=Boolean(words.length || kind.value || jcr.value || sjr.value);
+      result.replaceChildren();
+      result.hidden=!active;
+      if(!active){
+        more.hidden=true;
+        status.textContent=entries.length + siteText(" publicaciones"," publications");
+        return;
+      }
       matches=entries.filter(row=> (!kind.value || row.type===kind.value)
         && (!jcr.value || row.j===jcr.value) && (!sjr.value || row.s===sjr.value)
         && words.every(word => /^\d{4}$/.test(word) ? row.haystack.split(' ').includes(word) : row.haystack.includes(word)));
-      result.replaceChildren();
       shown=0;
       appendResults();
     }
