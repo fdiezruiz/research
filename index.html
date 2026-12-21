@@ -544,6 +544,34 @@
   .profile-hub .profile-links .url{font-size:.73rem}
   @media(max-width:550px){.profile-hub .profile-links{grid-template-columns:minmax(0,1fr)}}
   @media(prefers-reduced-motion:reduce){.profile-hub .profile-links a{transition:none}}
+
+  .site-guide[hidden],.site-guide [hidden]{display:none}
+  .site-guide{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 32px);font-size:.875rem}
+  .site-guide button,.site-guide input{font:inherit}
+  .site-guide button{cursor:pointer}
+  .guide-toggle{display:inline-flex;gap:7px;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #1f3d63;border-radius:999px;background:#1f3d63;color:white;box-shadow:0 4px 16px #1f3d632e;font-weight:600!important}
+  .guide-toggle svg{width:21px;height:21px}
+  .guide-toggle:hover,.guide-form button:hover{background:#2e5866}
+  .guide-panel{width:380px;max-width:100%;max-height:min(610px,calc(100dvh - 84px));overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 38px #201b1230}
+  .guide-header{background:#1f3d63;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+  .guide-header h2{color:#fff;font-size:1.28rem;margin:0}
+  .guide-header p{margin:0;color:#e4e9f2;font-size:.78rem}
+  .guide-close{background:transparent;color:#fff;border:1px solid #ffffff85;border-radius:8px;width:42px;height:42px;font-size:1.4rem!important}
+  .guide-content{padding:14px 16px}
+  .guide-intro{margin:0 0 11px}
+  .guide-choices{display:flex;flex-wrap:wrap;gap:6px}
+  .guide-choices button{min-height:40px;padding:6px 9px;border:1px solid #d5c7a6;border-radius:8px;color:#1f3d63;background:#fff}
+  .guide-choices button:is(:hover,[aria-pressed="true"]){background:#f3efe4;border-color:#956d30}
+  .guide-answer:not(:empty){margin-top:11px;padding:9px 10px;background:#f8f6f0;border-left:3px solid #a87f3c;border-radius:0 7px 7px 0}
+  .guide-answer p{margin:0 0 4px}
+  .guide-answer a{display:inline-block;margin:2px 9px 0 0;font-weight:600}
+  .guide-form{margin-top:12px}
+  .guide-form label{display:block;color:#1f3d63;font-weight:600;margin-bottom:4px}
+  .guide-form div{display:flex;gap:6px}
+  .guide-form input{flex:1;min-width:0;width:100%;min-height:42px;border:1px solid #8e8674;border-radius:7px;padding:7px 9px;font-size:1rem}
+  .guide-form button{background:#1f3d63;color:#fff;border:0;border-radius:7px;padding:6px 10px}
+  .guide-note{margin:8px 0 0;font-size:.72rem;color:var(--text-muted)}
+  @media(max-width:550px){.site-guide{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}.guide-content{padding:11px 12px}}
 </style>
 </head>
 <body>
@@ -2313,6 +2341,37 @@
   </main>
 </div>
 
+
+<aside class="site-guide" id="site-guide" aria-label="Asistente de la web" hidden>
+  <div class="guide-panel" id="guide-panel" hidden>
+    <div class="guide-header">
+      <div><h2 id="guide-title">Asistente de la web</h2><p>Encuentra lo que buscas</p></div>
+      <button type="button" class="guide-close" aria-label="Cerrar el asistente">×</button>
+    </div>
+    <div class="guide-content">
+      <p class="guide-intro">Hola. Puedo orientarte por la web de Fernando. Elige un tema o escribe una pregunta breve.</p>
+      <div class="guide-choices" aria-label="Temas sugeridos">
+        <button type="button" data-guide="publicaciones">Publicaciones</button>
+        <button type="button" data-guide="libros">Libros</button>
+        <button type="button" data-guide="docencia">Docencia</button>
+        <button type="button" data-guide="proyectos">Proyectos</button>
+        <button type="button" data-guide="perfiles">Perfiles</button>
+        <button type="button" data-guide="contacto">Contacto</button>
+      </div>
+      <div class="guide-answer" aria-live="polite" aria-atomic="true"></div>
+      <form class="guide-form">
+        <label for="guide-question">Tu pregunta</label>
+        <div><input id="guide-question" type="text" maxlength="160" placeholder="Ej.: ¿Cómo contacto?" required><button type="submit">Enviar</button></div>
+      </form>
+      <p class="guide-note">Respuestas predefinidas. Las consultas no se envían ni se guardan.</p>
+    </div>
+  </div>
+  <button type="button" class="guide-toggle" aria-expanded="false" aria-controls="guide-panel">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3a7.5 7.5 0 1 1 13.5-4.5Z"/><path d="M9 10h7m-7 4h4"/></svg>
+    <span>¿Te ayudo?</span>
+  </button>
+</aside>
+
 <script>
   const menu = document.querySelector('.preview-menu');
   const smallScreen = window.matchMedia('(max-width:860px)');
@@ -2477,6 +2536,77 @@
     updateType();
     refresh();
     panel.hidden=false;
+  })();
+
+
+  (() => {
+    const guide=document.getElementById('site-guide');
+    const toggle=guide.querySelector('.guide-toggle');
+    const panel=guide.querySelector('.guide-panel');
+    const close=guide.querySelector('.guide-close');
+    const answer=guide.querySelector('.guide-answer');
+    const field=guide.querySelector('#guide-question');
+    const links=(...items)=>items;
+    const contact=document.querySelector('.portada a[href^="mailto:"]')?.getAttribute('href');
+    const topics={
+      publicaciones:['Busca por título, autor o año. En los artículos científicos puedes filtrar por cuartil JCR o SJR.',links(['Abrir buscador','#buscar-publicaciones'],['Ver artículos científicos','#articulos'])],
+      libros:['Aquí tienes los libros publicados y de próxima aparición, incluido Liderazgo silencioso.',links(['Ver libros','#libros'])],
+      docencia:['Consulta los másteres, el Executive MBA y los programas de formación en liderazgo.',links(['Ver docencia','#docencia'])],
+      proyectos:['En esta sección encontrarás los proyectos de investigación y sus importes.',links(['Ver proyectos','#proyectos'])],
+      perfiles:['Aquí están los perfiles académicos, de universidad y de divulgación.',links(['Ver perfiles','#perfiles'])],
+      contacto:['Puedes escribir a Fernando por correo electrónico.',contact?links(['Abrir correo',contact]):links(['Ir a la portada','#inicio'])],
+      divulgacion:['Consulta los artículos de divulgación y sus medios de publicación.',links(['Ver divulgación','#difusion'])],
+      capitulos:['Consulta el listado de capítulos en obras colectivas.',links(['Ver capítulos','#capitulos'])]
+    };
+    function setOpen(open, restore=true){
+      panel.hidden=!open;
+      toggle.setAttribute('aria-expanded',String(open));
+      if(open) close.focus({preventScroll:true});
+      else if(restore) toggle.focus({preventScroll:true});
+    }
+    function respond(key){
+      const [message,destinations]=topics[key] || ['No reconozco esa pregunta. Prueba uno de los temas sugeridos o busca directamente en las publicaciones.',links(['Abrir buscador','#buscar-publicaciones'])];
+      const p=document.createElement('p');
+      p.textContent=message;
+      const anchors=destinations.map(([label,href])=>{
+        const a=document.createElement('a');
+        a.textContent=label;
+        a.setAttribute('href',href);
+        if(href.startsWith('#')) a.addEventListener('click',()=>{
+          setOpen(false,false);
+          requestAnimationFrame(()=>{
+            const dest=document.querySelector(href);
+            if(dest){if(!dest.hasAttribute('tabindex'))dest.tabIndex=-1;dest.focus({preventScroll:true});}
+          });
+        });
+        return a;
+      });
+      answer.replaceChildren(p,...anchors);
+      guide.querySelectorAll('[data-guide]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.guide===key)));
+    }
+    function recognize(raw){
+      const text=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      const rules=[
+        ['contacto',/\b(contact\w*|correo|mail|escrib\w*)\b/],
+        ['perfiles',/\b(orcid|scholar|perfil\w*|linkedin|dialnet|researchgate)\b/],
+        ['docencia',/\b(docencia|master\w*|emba|curso\w*|clase\w*|ensena\w*)\b/],
+        ['proyectos',/\b(proyecto\w*|financi\w*)\b/],
+        ['capitulos',/\b(capitulo\w*)\b/],
+        ['divulgacion',/\b(divulg\w*|conversation)\b/],
+        ['libros',/\b(libro\w*|editorial|liderazgo silencioso)\b/],
+        ['publicaciones',/\b(public\w*|articulo\w*|buscar|buscador|cuartil\w*|doi|jcr|sjr)\b/]
+      ];
+      return rules.find(([,rule])=>rule.test(text))?.[0];
+    }
+    toggle.addEventListener('click',()=>setOpen(panel.hidden));
+    close.addEventListener('click',()=>setOpen(false));
+    guide.addEventListener('keydown',e=>{if(e.key==='Escape' && !panel.hidden){e.preventDefault();setOpen(false);}});
+    guide.querySelectorAll('[data-guide]').forEach(b=>{
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>respond(b.dataset.guide));
+    });
+    guide.querySelector('form').addEventListener('submit',e=>{e.preventDefault();respond(recognize(field.value.trim()));});
+    guide.hidden=false;
   })();
 
 </script>
