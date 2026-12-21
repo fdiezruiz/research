@@ -469,6 +469,30 @@
     .portada .acciones a{padding:7px 10px;font-size:.8rem}
     .portada .seleccion{grid-template-columns:1fr}
   }
+
+  #publication-search [hidden]{display:none}
+  .publication-form{padding:18px;border:1px solid var(--border);background:#f8f6f0;border-radius:12px}
+  .publication-form label{display:block;color:var(--heading);font-size:.87rem;font-weight:600;margin-bottom:5px}
+  .publication-form input,.publication-form select{min-height:44px;width:100%;border:1px solid #938b7b;border-radius:7px;background:#fff;color:var(--text);font:inherit;font-size:.95rem;padding:8px 10px}
+  .publication-form select:disabled{opacity:.55}
+  .publication-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+  .publication-note,.publication-browse,.publication-search-footer p{font-size:.85rem;color:var(--text-muted)}
+  .publication-note{margin:12px 0}
+  .publication-browse{margin:15px 0 0}
+  .publication-search-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+  .publication-search-footer p{margin:0}
+  .publication-button{min-height:44px;background:white;color:var(--heading);border:1px solid #938b7b;border-radius:7px;padding:8px 12px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+  .publication-button:hover{text-decoration:underline}
+  .publication-results{list-style:none;padding:0;margin:0}
+  .publication-results .entry{padding:12px 0}
+  .publication-results .entry:first-child{margin-top:10px;border-top:0}
+  .publication-result-type{font-size:.75rem;color:#755824;margin:0 0 4px;font-weight:600}
+  .publication-more{margin-top:10px}
+  @media(max-width:480px){
+    .publication-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .publication-filters>div:first-child{grid-column:1/-1}
+    .publication-form{padding:14px}
+  }
 </style>
 </head>
 <body>
@@ -488,6 +512,7 @@
     <nav class="toc" id="toc" aria-label="Secciones de la página">
       <a href="#bio">Sobre mí</a>
       <a href="#docencia">Docencia</a>
+      <a href="#buscar-publicaciones">Buscar publicaciones</a>
       <a href="#libros">Libros</a>
       <a href="#capitulos">Capítulos de libro</a>
       <a href="#articulos">Artículos científicos</a>
@@ -531,7 +556,7 @@
         <img class="retrato" src="foto.jpg" alt="Retrato de Fernando Díez Ruiz" width="104" height="104">
         <p class="frase">Investigo y enseño sobre liderazgo, gestión de personas y comportamiento organizacional.</p>
         <div class="acciones">
-          <a href="#articulos">Publicaciones</a>
+          <a href="#buscar-publicaciones">Publicaciones</a>
           <a href="#docencia">Docencia</a>
           <a href="mailto:fdiez@deusto.es">Contacto</a>
         </div>
@@ -658,6 +683,33 @@
           </li>
         </ul>
       </div>
+    </section>
+
+    <section id="buscar-publicaciones" aria-labelledby="publication-search-title">
+      <p class="eyebrow">Publicaciones</p>
+      <h2 class="title" id="publication-search-title">Buscar publicaciones</h2>
+      <p class="lead" style="font-size:0.98rem;">Consulta libros, capítulos, artículos científicos y de divulgación en un solo lugar.</p>
+      <div id="publication-search" hidden>
+        <form class="publication-form" role="search" aria-label="Buscar en el catálogo de publicaciones">
+          <div class="publication-query">
+            <label for="publication-query">Título, autor o año</label>
+            <input id="publication-query" type="search" placeholder="Ej.: liderazgo 2026" autocomplete="off">
+          </div>
+          <div class="publication-filters">
+            <div><label for="publication-kind">Tipo</label><select id="publication-kind"><option value="">Todos los tipos</option><option value="libros">Libros</option><option value="capitulos">Capítulos de libro</option><option value="articulos">Artículos científicos</option><option value="difusion">Artículos de difusión</option></select></div>
+            <div><label for="publication-jcr">Cuartil JCR</label><select id="publication-jcr" aria-describedby="publication-ranking-note"><option value="">Cualquiera</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></div>
+            <div><label for="publication-sjr">Cuartil SJR</label><select id="publication-sjr" aria-describedby="publication-ranking-note"><option value="">Cualquiera</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></div>
+          </div>
+          <p class="publication-note" id="publication-ranking-note">Los filtros JCR y SJR se aplican a artículos científicos y usan el cuartil de la revista en 2025, no el año del artículo.</p>
+          <div class="publication-search-footer">
+            <p id="publication-status" role="status" aria-live="polite"></p>
+            <button type="button" class="publication-button publication-clear">Limpiar filtros</button>
+          </div>
+        </form>
+        <ol class="publication-results" aria-label="Resultados"></ol>
+        <button type="button" class="publication-button publication-more" hidden>Ver más resultados</button>
+      </div>
+      <p class="publication-browse">Ver listados completos: <a href="#libros">Libros</a> · <a href="#capitulos">Capítulos</a> · <a href="#articulos">Artículos científicos</a> · <a href="#difusion">Difusión</a>.</p>
     </section>
 
     <section id="libros">
@@ -2211,6 +2263,90 @@
   window.addEventListener('hashchange', onScroll);
   window.addEventListener('resize', onScroll);
   onScroll();
+
+  (() => {
+    const panel = document.querySelector('#publication-search');
+    const form = panel.querySelector('form');
+    const query = form.querySelector('#publication-query');
+    const kind = form.querySelector('#publication-kind');
+    const jcr = form.querySelector('#publication-jcr');
+    const sjr = form.querySelector('#publication-sjr');
+    const status = form.querySelector('#publication-status');
+    const result = panel.querySelector('.publication-results');
+    const more = panel.querySelector('.publication-more');
+    const labels = {libros:'Libro',capitulos:'Capítulo de libro',articulos:'Artículo científico',difusion:'Artículo de difusión'};
+    const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const entries = Object.keys(labels).flatMap(type =>
+      Array.from(document.querySelectorAll('#' + type + ' .entry'), node => {
+        const year = node.closest('.year-group')?.querySelector('.year-label')?.textContent.trim() || '';
+        const title = node.querySelector('.entry-title')?.textContent || '';
+        const meta = node.querySelector('.entry-meta')?.textContent || '';
+        const j = node.querySelector('.journal-ranking:not(.sjr-ranking) .journal-quartile')?.textContent.trim() || '';
+        const s = node.querySelector('.sjr-ranking .journal-quartile')?.textContent.trim() || '';
+        return {node,type,year,yearOrder:Number(year.match(/\b(?:19|20)\d{2}\b/)?.[0] || 0),haystack:normalize(title+' '+meta+' '+year),j,s};
+      })
+    ).sort((a,b) => b.yearOrder-a.yearOrder);
+    let matches = [], shown = 0;
+    const batch = 10;
+    function appendResults(focusFirst=false){
+      const next = matches.slice(shown, shown+batch);
+      const group = document.createDocumentFragment();
+      let first;
+      for(const row of next){
+        const li = document.createElement('li');
+        li.className='entry';
+        const label=document.createElement('p');
+        label.className='publication-result-type';
+        label.textContent=labels[row.type]+(row.year ? ' · '+row.year : '');
+        li.append(label);
+        for(const child of row.node.children) li.append(child.cloneNode(true));
+        group.append(li);
+        if(!first) first=li;
+      }
+      result.append(group);
+      shown += next.length;
+      more.hidden=shown>=matches.length;
+      status.textContent=matches.length===0 ? 'No se encontraron publicaciones. Prueba otra búsqueda o borra algún filtro.' :
+        shown + ' de ' + matches.length + (matches.length===1 ? ' publicación' : ' publicaciones');
+      if(focusFirst && first){
+        first.tabIndex=-1;
+        first.focus({preventScroll:true});
+        first.scrollIntoView({block:'nearest'});
+      }
+    }
+    function refresh(){
+      const words=normalize(query.value).split(' ').filter(Boolean);
+      matches=entries.filter(row=> (!kind.value || row.type===kind.value)
+        && (!jcr.value || row.j===jcr.value) && (!sjr.value || row.s===sjr.value)
+        && words.every(word => /^\d{4}$/.test(word) ? row.haystack.split(' ').includes(word) : row.haystack.includes(word)));
+      result.replaceChildren();
+      shown=0;
+      appendResults();
+    }
+    function updateType(){
+      const disable=kind.value!=='' && kind.value!=='articulos';
+      if(disable){jcr.value='';sjr.value='';}
+      jcr.disabled=disable;
+      sjr.disabled=disable;
+    }
+    form.addEventListener('submit',e=>{e.preventDefault();refresh();});
+    query.addEventListener('input',refresh);
+    kind.addEventListener('change',()=>{updateType();refresh();});
+    for(const filter of [jcr,sjr]) filter.addEventListener('change',()=>{
+      if(jcr.value || sjr.value)kind.value='articulos';
+      updateType();refresh();
+    });
+    panel.querySelector('.publication-clear').addEventListener('click',()=>{
+      form.reset();
+      updateType();refresh();
+      query.focus();
+    });
+    more.addEventListener('click',()=>appendResults(true));
+    updateType();
+    refresh();
+    panel.hidden=false;
+  })();
+
 </script>
 
 </body>
