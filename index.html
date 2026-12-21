@@ -572,6 +572,12 @@
   .guide-form button{background:#1f3d63;color:#fff;border:0;border-radius:7px;padding:6px 10px}
   .guide-note{margin:8px 0 0;font-size:.72rem;color:var(--text-muted)}
   @media(max-width:550px){.site-guide{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}.guide-content{padding:11px 12px}}
+
+  .site-language{display:flex;justify-content:flex-end;gap:4px;margin:0 0 16px}
+  .site-language a{display:inline-flex;align-items:center;min-height:44px;padding:5px 13px;border:1px solid var(--border);border-radius:8px;color:var(--heading);text-decoration:none;font-size:.86rem;font-weight:600;background:#fff}
+  .site-language a:hover{text-decoration:underline;border-color:var(--accent-2)}
+  .site-language a[aria-current="page"]{background:var(--heading);border-color:var(--heading);color:#fff}
+  @media(max-width:860px){.site-language{margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -624,6 +630,12 @@
   </aside>
 
   <main id="contenido" tabindex="-1">
+
+    <nav class="site-language" aria-label="Idioma de la página">
+      <a href="./" hreflang="es" lang="es" aria-current="page">Español</a>
+      <a href="?lang=en" hreflang="en" lang="en">English</a>
+    </nav>
+
 
 
     <section class="portada" aria-label="Presentación">
@@ -2373,6 +2385,202 @@
 </aside>
 
 <script>
+
+  // Both languages use the same publication and project records.
+  const siteEnglish = new URLSearchParams(location.search).get('lang') === 'en';
+  const siteText = (es,en) => siteEnglish ? en : es;
+  (() => {
+    const switcher=document.querySelector('.site-language');
+    function updateLanguageLinks(){
+      for(const link of switcher.querySelectorAll('a')){
+        const url=new URL(location.href);
+        if(link.hreflang==='en') url.searchParams.set('lang','en');
+        else url.searchParams.delete('lang');
+        link.href=url.href;
+      }
+    }
+    updateLanguageLinks();
+    addEventListener('hashchange',updateLanguageLinks);
+    switcher.querySelector('[aria-current]').removeAttribute('aria-current');
+    switcher.querySelector(siteEnglish?'[hreflang="en"]':'[hreflang="es"]').setAttribute('aria-current','page');
+    if(!siteEnglish)return;
+    document.documentElement.lang='en';
+    const translations={
+  "Saltar al contenido": "Skip to content",
+  "Explorar la web": "Explore the site",
+  "Secciones": "Sections",
+  "Sobre mí": "About me",
+  "Docencia": "Teaching",
+  "Buscar publicaciones": "Find publications",
+  "Libros": "Books",
+  "Capítulos de libro": "Book chapters",
+  "Artículos científicos": "Research articles",
+  "Artículos de difusión": "Public engagement articles",
+  "Congresos": "Conferences",
+  "Proyectos de investigación": "Research projects",
+  "Universidad de Deusto": "University of Deusto",
+  "Liderazgo, recursos humanos y comportamiento organizacional": "Leadership, human resources and organisational behaviour",
+  "Profesor titular · Universidad de Deusto": "Associate Professor · University of Deusto",
+  "Investigo y enseño sobre liderazgo, gestión de personas y comportamiento organizacional.": "I teach and research leadership, people management and organisational behaviour.",
+  "Publicaciones": "Publications",
+  "Contacto": "Contact",
+  "Destacados": "Highlights",
+  "Próximo libro · Plataforma Editorial": "Forthcoming book · Plataforma Editorial",
+  "Ver ficha del libro ↗": "View the book ↗",
+  "Artículo científico": "Research article",
+  "El liderazgo silencioso de Amancio Ortega ↗": "Amancio Ortega’s silent leadership ↗",
+  "Cuando el silencio no significa que se lidere bien ↗": "When silence does not mean good leadership ↗",
+  "Bienvenida": "Welcome",
+  "Doctor en Educación, MBA-Executive y licenciado en Psicología y Pedagogía por la Universidad de Deusto. Profesor Titular en la Facultad de Educación y Deporte, donde imparte docencia en la Escuela de Doctorado y en los másteres de Recursos Humanos de Deusto Business School y de ICADE Business School (Universidad Pontificia Comillas, Madrid).": "I hold a PhD in Education, an Executive MBA and degrees in Psychology and Pedagogy from the University of Deusto. I am an Associate Professor in the Faculty of Education and Sport and teach at the Doctoral School and in human resources master’s programmes at Deusto Business School and ICADE Business School (Comillas Pontifical University, Madrid).",
+  "Ver programas de docencia": "See teaching programmes",
+  "Investigador Principal del equipo ERLA (Education, Regulated Learning & Assessment), mis líneas de trabajo giran en torno al liderazgo, la gestión de personas y el comportamiento organizacional, con especial interés en el relevo generacional, la inteligencia emocional y el bienestar docente. Colaboro habitualmente con medios de divulgación como The Conversation y el World Economic Forum.": "I am principal investigator of the ERLA research team (Education, Regulated Learning & Assessment). My research focuses on leadership, people management and organisational behaviour, with a particular interest in generational transitions, emotional intelligence and teacher well-being. I regularly contribute to outlets such as The Conversation and the World Economic Forum.",
+  "Profesor Titular de la Universidad de Deusto": "Associate Professor at the University of Deusto",
+  "Director de la Agencia para la Promoción y Gestión de la Investigación (DEIKER-OTRI) y de Publicaciones, Universidad de Deusto (2004–2023)": "Director of the Research Promotion and Management Agency (DEIKER-OTRI) and Publications, University of Deusto (2004–2023)",
+  "Director Adjunto de la Fundación Deusto (2002–2024)": "Deputy Director of the Deusto Foundation (2002–2024)",
+  "Fundador de la incubadora de empresas de base tecnológica DeustoKabi y director del programa de emprendizaje INGENIO": "Founder of DeustoKabi, a technology business incubator, and director of the INGENIO entrepreneurship programme",
+  "Sexenio de investigación reconocido por la CNEAI (2015–2020)": "Six-year research period recognised by CNEAI (2015–2020)",
+  "Acreditado como Profesor Agregado (UNIBASQ) y Profesor Contratado Doctor (ANECA)": "Accredited as Profesor Agregado (UNIBASQ) and Profesor Contratado Doctor (ANECA)",
+  "artículos científicos": "research articles",
+  "capítulos de libro": "book chapters",
+  "libros publicados": "published books",
+  "proyectos de investigación": "research projects",
+  "congresos y comunicaciones": "conference presentations",
+  "artículos de divulgación": "public engagement articles",
+  "860+ citas en Google Scholar": "860+ citations on Google Scholar",
+  "Perfiles y enlaces": "Profiles and links",
+  "Accesos a mis perfiles de investigación, páginas institucionales y medios de divulgación.": "Research profiles, university pages and public engagement outlets.",
+  "Investigación": "Research",
+  "Universidades y web personal": "Universities and personal website",
+  "Divulgación y redes": "Public engagement and networks",
+  "SciProfiles · Contribuciones": "SciProfiles · Contributions",
+  "Deusto · Perfil investigador": "Deusto · Research profile",
+  "Comillas · Perfil docente": "Comillas · Teaching profile",
+  "Página personal": "Personal website",
+  "Actividad académica": "Academic activity",
+  "Imparto clases de comportamiento organizacional, gestión emocional, liderazgo y desarrollo del talento en másteres y otros programas de formación.": "I teach organisational behaviour, emotional management, leadership and talent development in master’s and professional education programmes.",
+  "Másteres y Executive MBA": "Master’s programmes and Executive MBA",
+  "Máster Universitario en Recursos Humanos": "Master’s in Human Resources",
+  "Gestión emocional": "Emotional Management",
+  "Máster Universitario en Relaciones Internacionales y Diplomacia Empresarial": "Master’s in International Relations and Business Diplomacy",
+  "Programas de liderazgo": "Leadership programmes",
+  "Curso Líderes": "Líderes leadership course",
+  "Programa de formación en liderazgo ignaciano": "Ignatian leadership programme",
+  "Jesuitas · Provincia de España": "Jesuits · Province of Spain",
+  "Consulta libros, capítulos, artículos científicos y de divulgación en un solo lugar.": "Find books, book chapters, research articles and public engagement pieces in one place. Publication titles appear in their original language.",
+  "Título, autor o año": "Title, author or year",
+  "Tipo": "Type",
+  "Todos los tipos": "All types",
+  "Cuartil JCR": "JCR quartile",
+  "Cuartil SJR": "SJR quartile",
+  "Cualquiera": "Any",
+  "Los filtros JCR y SJR se aplican a artículos científicos y usan el cuartil de la revista en 2025, no el año del artículo.": "The JCR and SJR filters apply to research articles and use the journal’s 2025 quartile, not the article’s publication year.",
+  "Limpiar filtros": "Clear filters",
+  "Ver más resultados": "Show more results",
+  "Ver listados completos:": "Browse the full lists:",
+  "Capítulos": "Chapters",
+  "Difusión": "Public engagement",
+  "16 títulos publicados o de próxima aparición. La selección reúne obras sobre liderazgo, gestión de personas e innovación, junto a libros de educación en valores, autoestima y convivencia.": "16 published or forthcoming books. This selection covers leadership, people management and innovation, as well as values education, self-esteem and living together.",
+  "48 capítulos publicados entre 2021 y 2026 en obras colectivas. Abordan temas como el aprendizaje y el bienestar en la educación, el liderazgo, las competencias digitales y la transferencia de conocimiento.": "48 chapters in edited volumes published between 2021 and 2026. Topics include learning and well-being in education, leadership, digital skills and knowledge transfer.",
+  "49 artículos publicados entre 1996 y 2026 en revistas indexadas en JCR, Scopus y Dialnet, con más de 860 citas en Google Scholar.": "49 articles published from 1996 to 2026 in journals indexed in JCR, Scopus and Dialnet, with over 860 citations on Google Scholar.",
+  "Los distintivos indican los cuartiles de la revista en JCR y SJR (SCImago), ambos de 2025, no el cuartil del año de publicación del artículo. En SJR se muestra el mejor cuartil entre sus categorías. Cada distintivo enlaza a su fuente.": "Badges show the journal’s JCR and SJR (SCImago) quartiles for 2025, not for the article’s publication year. SJR shows the journal’s highest quartile across categories. Each badge links to its source.",
+  "Indizados en Journal Citation Reports (JCR), SCImago Journal & Country Rank (Scopus) y Dialnet, la mayoría en cuartiles Q1–Q2 en áreas de Management, Education, Psychology y Nursing.": "Indexed in Journal Citation Reports (JCR), SCImago Journal & Country Rank (Scopus) and Dialnet, mostly in Q1–Q2 across Management, Education, Psychology and Nursing.",
+  "102 piezas de divulgación publicadas entre 2019 y 2026, principalmente en The Conversation, además de El Correo, El Diario Vasco, Ideal, Capital Humano, Revista Española de Defensa, Educaweb, TELOS, Innova y The European Business Review.": "102 public engagement pieces published between 2019 and 2026, mainly in The Conversation, as well as El Correo, El Diario Vasco, Ideal, Capital Humano, Revista Española de Defensa, Educaweb, TELOS, Innova and The European Business Review.",
+  "Sin fecha": "Undated",
+  "¿Tienes más piezas que añadir? Pásame los títulos y enlaces y los sumo a esta lista.": "Know of anything missing? Send me the titles and links and I’ll add them to the list.",
+  "Consultar el sumario del número": "View the issue’s contents",
+  "Actividad científica": "Research activity",
+  "76 comunicaciones en congresos nacionales e internacionales entre 2012 y 2026, ordenadas de más reciente a más antigua.": "76 presentations at national and international conferences between 2012 and 2026, listed from newest to oldest.",
+  "Listado no exhaustivo — el registro completo está disponible en el": "This list is not exhaustive. See the full record on the",
+  "portal de investigación de la Universidad de Deusto": "University of Deusto research portal",
+  "El listado recoge": "This list covers",
+  "34 proyectos": "34 projects",
+  "sobre liderazgo y seguridad, educación, innovación y transferencia de conocimiento, entre otros temas. Los importes indicados suman": "on leadership and safety, education, innovation and knowledge transfer, among other topics. The listed amounts total",
+  "2.688.002,45 €": "€2,688,002.45",
+  "En curso": "In progress",
+  "Finalizados en 2025 y 2026": "Completed in 2025 and 2026",
+  "Trayectoria previa": "Earlier projects",
+  "Listado no exhaustivo, verificado a partir de los certificados de participación en proyectos de investigación emitidos por el Vicerrectorado de Investigación de la Universidad de Deusto. La suma toma el importe principal que figura en cada ficha. No incluye los presupuestos globales de ADT4Blue y LeaderSHIP, que se indican aparte.": "This list is not exhaustive. Participation was verified against certificates issued by the University of Deusto’s Office of the Vice-Rector for Research. The total uses the main amount shown in each entry and excludes the separately listed overall budgets for ADT4Blue and LeaderSHIP.",
+  "Fechas de finalización contrastadas con": "Completion dates were checked with the",
+  "el consorcio de ADT4Blue": "the ADT4Blue consortium",
+  "Volver al inicio ↑": "Back to top ↑",
+  "Página elaborada a partir de fuentes públicas (Universidad de Deusto, Dialnet, Google Scholar, The Conversation). Si detectas algún dato desactualizado o quieres ampliar cualquier sección, dímelo y lo corrijo.": "This website draws on public sources (University of Deusto, Dialnet, Google Scholar and The Conversation). Please let me know if you spot outdated information or have something to add.",
+  "Asistente de la web": "Site guide",
+  "Encuentra lo que buscas": "Find what you’re looking for",
+  "Hola. Puedo orientarte por la web de Fernando. Elige un tema o escribe una pregunta breve.": "Hello. I can help you find your way around Fernando’s website. Choose a topic or type a short question.",
+  "Proyectos": "Projects",
+  "Perfiles": "Profiles",
+  "Tu pregunta": "Your question",
+  "Enviar": "Send",
+  "Respuestas predefinidas. Las consultas no se envían ni se guardan.": "Preset answers. Questions are neither sent nor stored.",
+  "¿Te ayudo?": "Need help?"
+};
+    const attributes={
+  "Secciones de la página": "Page sections",
+  "Presentación": "Introduction",
+  "Retrato de Fernando Díez Ruiz": "Portrait of Fernando Díez Ruiz",
+  "Buscar en el catálogo de publicaciones": "Search the publication catalogue",
+  "Ej.: liderazgo 2026": "e.g. leadership 2026",
+  "Resultados": "Results",
+  "Asistente de la web": "Site guide",
+  "Cerrar el asistente": "Close the site guide",
+  "Temas sugeridos": "Suggested topics",
+  "Ej.: ¿Cómo contacto?": "e.g. How can I get in touch?",
+  "Idioma de la página": "Page language"
+};
+    const has=(dict,key)=>Object.prototype.hasOwnProperty.call(dict,key);
+    const textNodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode(node){
+        const e=node.parentElement;
+        if(!e || e.closest('script,style,svg,.site-language,.entry:not(#proyectos .entry)') && !e.closest('.publication-source')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let node;
+    while(node=textNodes.nextNode()){
+      const raw=node.nodeValue;
+      const key=raw.trim();
+      if(has(translations,key))node.nodeValue=raw.replace(key,()=>translations[key]);
+    }
+    document.querySelectorAll('[aria-label],[alt],[placeholder]').forEach(element=>{
+      for(const name of ['aria-label','alt','placeholder']){
+        const value=element.getAttribute(name);
+        if(has(attributes,value))element.setAttribute(name,attributes[value]);
+      }
+    });
+    document.querySelectorAll('.journal-quartile[aria-label]').forEach(link=>{
+      const label=link.getAttribute('aria-label');
+      const en=label.replace(/^(Q[1-4]) en /,'$1 in ')
+        .replace('mejor cuartil de la revista','journal’s highest quartile')
+        .replace('Consultar SCImago','View SCImago').replace('Consultar la fuente','View the source');
+      link.setAttribute('aria-label',en);
+    });
+    const projectTranslations=[
+      ['financiación total del proyecto','total project funding'],
+      ['equipo de investigación reconocido','recognised research team'],
+      ['colaborador en la parte experimental','contributor to the experimental work'],
+      ['con ', 'with '],
+      ['Comisión Europea','European Commission'],
+      ['Ministerio de Defensa','Ministry of Defence'],
+      ['Ministerio de Ciencia e Innovación','Ministry of Science and Innovation'],
+      ['Gobierno Vasco, Departamento de Educación','Basque Government, Department of Education'],
+      ['Gobierno Vasco','Basque Government'],
+      ['Diputación Foral de Bizkaia','Biscay Provincial Council'],
+      ['grupo Liderazgo y Servicio(s) para la Generación de Valor Social','Leadership and Service for Social Value research group'],
+      [' y equipo',' and team'],
+      ['junio','June'],['julio','July'],['septiembre','September'],['noviembre','November'],['enero','January']
+    ];
+    document.querySelectorAll('#proyectos .entry-meta').forEach(p=>{
+      let value=p.textContent;
+      for(const [es,en] of projectTranslations)value=value.replaceAll(es,en);
+      value=value.replace(/(^| · )IP (?=[A-ZÁÉÍÓÚ])/g,'$1PI ');
+      p.textContent=value;
+    });
+    const projectNote=document.querySelector('#proyectos > p.muted:not([style])');
+    if(projectNote) Array.from(projectNote.childNodes).forEach(n=>{
+      if(n.nodeType===Node.TEXT_NODE && n.nodeValue.trim()==='y')n.nodeValue=n.nodeValue.replace('y','and');
+    });
+  })();
+
   const menu = document.querySelector('.preview-menu');
   const smallScreen = window.matchMedia('(max-width:860px)');
   function setMenu(e){menu.open=!e.matches;}
@@ -2407,7 +2615,7 @@
     const dialog=document.createElement('dialog');
     dialog.className='reference-dialog';
     dialog.setAttribute('aria-labelledby','reference-dialog-label');
-    dialog.innerHTML='<form method="dialog"><label id="reference-dialog-label" for="reference-dialog-text">Copia la referencia seleccionada:</label><textarea id="reference-dialog-text" readonly></textarea><button class="publication-button">Cerrar</button></form>';
+    dialog.innerHTML='<form method="dialog"><label id="reference-dialog-label" for="reference-dialog-text">'+siteText('Copia la referencia seleccionada:','Copy the selected reference:')+'</label><textarea id="reference-dialog-text" readonly></textarea><button class="publication-button">'+siteText('Cerrar','Close')+'</button></form>';
     document.body.append(dialog);
     const field=dialog.querySelector('textarea');
     const plain=(node)=>node?.textContent.replace(/\s+/g,' ').trim() || '';
@@ -2415,10 +2623,10 @@
       const btn=document.createElement('button');
       btn.type='button';
       btn.className='copy-reference';
-      btn.textContent='Copiar referencia';
+      btn.textContent=siteText("Copiar referencia","Copy reference");
       btn.dataset.year=plain(row.closest('.year-group')?.querySelector('.year-label'));
       const title=plain(row.querySelector('.entry-title'));
-      btn.setAttribute('aria-label','Copiar referencia: '+title);
+      btn.setAttribute('aria-label',siteText("Copiar referencia: ","Copy reference: ")+title);
       row.append(btn);
     });
     let feedback;
@@ -2437,11 +2645,11 @@
       try{
         await navigator.clipboard.writeText(value);
         clearTimeout(feedback);
-        document.querySelectorAll('.copy-reference[data-copied]').forEach(b=>{b.textContent='Copiar referencia';delete b.dataset.copied;});
-        btn.textContent='Referencia copiada';
+        document.querySelectorAll('.copy-reference[data-copied]').forEach(b=>{b.textContent=siteText("Copiar referencia","Copy reference");delete b.dataset.copied;});
+        btn.textContent=siteText("Referencia copiada","Reference copied");
         btn.dataset.copied='true';
-        status.textContent='Referencia copiada al portapapeles.';
-        feedback=setTimeout(()=>{btn.textContent='Copiar referencia';delete btn.dataset.copied;status.textContent='';},2400);
+        status.textContent=siteText("Referencia copiada al portapapeles.","Reference copied to the clipboard.");
+        feedback=setTimeout(()=>{btn.textContent=siteText("Copiar referencia","Copy reference");delete btn.dataset.copied;status.textContent='';},2400);
       }catch{
         field.value=value;
         dialog.showModal();
@@ -2461,7 +2669,7 @@
     const status = form.querySelector('#publication-status');
     const result = panel.querySelector('.publication-results');
     const more = panel.querySelector('.publication-more');
-    const labels = {libros:'Libro',capitulos:'Capítulo de libro',articulos:'Artículo científico',difusion:'Artículo de difusión'};
+    const labels = {libros:siteText("Libro","Book"),capitulos:siteText("Capítulo de libro","Book chapter"),articulos:siteText("Artículo científico","Research article"),difusion:siteText("Artículo de difusión","Public engagement article")};
     const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
     const entries = Object.keys(labels).flatMap(type =>
       Array.from(document.querySelectorAll('#' + type + ' .entry'), node => {
@@ -2488,7 +2696,7 @@
         li.append(label);
         for(const child of row.node.children){
           const clone=child.cloneNode(true);
-          if(clone.matches('.copy-reference[data-copied]')){clone.textContent='Copiar referencia';delete clone.dataset.copied;}
+          if(clone.matches('.copy-reference[data-copied]')){clone.textContent=siteText("Copiar referencia","Copy reference");delete clone.dataset.copied;}
           li.append(clone);
         }
         group.append(li);
@@ -2497,8 +2705,8 @@
       result.append(group);
       shown += next.length;
       more.hidden=shown>=matches.length;
-      status.textContent=matches.length===0 ? 'No se encontraron publicaciones. Prueba otra búsqueda o borra algún filtro.' :
-        shown + ' de ' + matches.length + (matches.length===1 ? ' publicación' : ' publicaciones');
+      status.textContent=matches.length===0 ? siteText("No se encontraron publicaciones. Prueba otra búsqueda o borra algún filtro.","No publications found. Try a different search or clear a filter.") :
+        shown + siteText(" de "," of ") + matches.length + (matches.length===1 ? siteText(" publicación"," publication") : siteText(" publicaciones"," publications"));
       if(focusFirst && first){
         first.tabIndex=-1;
         first.focus({preventScroll:true});
@@ -2549,14 +2757,14 @@
     const links=(...items)=>items;
     const contact=document.querySelector('.portada a[href^="mailto:"]')?.getAttribute('href');
     const topics={
-      publicaciones:['Busca por título, autor o año. En los artículos científicos puedes filtrar por cuartil JCR o SJR.',links(['Abrir buscador','#buscar-publicaciones'],['Ver artículos científicos','#articulos'])],
-      libros:['Aquí tienes los libros publicados y de próxima aparición, incluido Liderazgo silencioso.',links(['Ver libros','#libros'])],
-      docencia:['Consulta los másteres, el Executive MBA y los programas de formación en liderazgo.',links(['Ver docencia','#docencia'])],
-      proyectos:['En esta sección encontrarás los proyectos de investigación y sus importes.',links(['Ver proyectos','#proyectos'])],
-      perfiles:['Aquí están los perfiles académicos, de universidad y de divulgación.',links(['Ver perfiles','#perfiles'])],
-      contacto:['Puedes escribir a Fernando por correo electrónico.',contact?links(['Abrir correo',contact]):links(['Ir a la portada','#inicio'])],
-      divulgacion:['Consulta los artículos de divulgación y sus medios de publicación.',links(['Ver divulgación','#difusion'])],
-      capitulos:['Consulta el listado de capítulos en obras colectivas.',links(['Ver capítulos','#capitulos'])]
+      publicaciones:[siteText("Busca por título, autor o año. En los artículos científicos puedes filtrar por cuartil JCR o SJR.","Search by title, author or year. You can filter research articles by JCR or SJR quartile."),links([siteText("Abrir buscador","Open publication search"),'#buscar-publicaciones'],[siteText("Ver artículos científicos","Browse research articles"),'#articulos'])],
+      libros:[siteText("Aquí tienes los libros publicados y de próxima aparición, incluido Liderazgo silencioso.","Find published and forthcoming books, including Liderazgo silencioso."),links([siteText("Ver libros","Browse books"),'#libros'])],
+      docencia:[siteText("Consulta los másteres, el Executive MBA y los programas de formación en liderazgo.","Find master’s programmes, the Executive MBA and leadership programmes."),links([siteText("Ver docencia","See teaching"),'#docencia'])],
+      proyectos:[siteText("En esta sección encontrarás los proyectos de investigación y sus importes.","Find research projects and their listed funding amounts."),links([siteText("Ver proyectos","See research projects"),'#proyectos'])],
+      perfiles:[siteText("Aquí están los perfiles académicos, de universidad y de divulgación.","Find research profiles, university pages and public engagement outlets."),links([siteText("Ver perfiles","See profiles"),'#perfiles'])],
+      contacto:[siteText("Puedes escribir a Fernando por correo electrónico.","You can reach Fernando by email."),contact?links([siteText("Abrir correo","Open email"),contact]):links([siteText("Ir a la portada","Go to the home page"),'#inicio'])],
+      divulgacion:[siteText("Consulta los artículos de divulgación y sus medios de publicación.","Find public engagement articles and where they were published."),links([siteText("Ver divulgación","Browse public engagement articles"),'#difusion'])],
+      capitulos:[siteText("Consulta el listado de capítulos en obras colectivas.","Explore the chapters published in edited volumes."),links([siteText("Ver capítulos","Browse book chapters"),'#capitulos'])]
     };
     function setOpen(open, restore=true){
       panel.hidden=!open;
@@ -2565,7 +2773,7 @@
       else if(restore) toggle.focus({preventScroll:true});
     }
     function respond(key){
-      const [message,destinations]=topics[key] || ['No reconozco esa pregunta. Prueba uno de los temas sugeridos o busca directamente en las publicaciones.',links(['Abrir buscador','#buscar-publicaciones'])];
+      const [message,destinations]=topics[key] || [siteText("No reconozco esa pregunta. Prueba uno de los temas sugeridos o busca directamente en las publicaciones.","I didn’t recognise that question. Try a suggested topic or use the publication search."),links([siteText("Abrir buscador","Open publication search"),'#buscar-publicaciones'])];
       const p=document.createElement('p');
       p.textContent=message;
       const anchors=destinations.map(([label,href])=>{
@@ -2586,7 +2794,16 @@
     }
     function recognize(raw){
       const text=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-      const rules=[
+      const rules=siteEnglish?[
+        ['contacto',/\b(contact\w*|e?mail|reach|write)\b/],
+        ['perfiles',/\b(profile\w*|orcid|scholar|linkedin|dialnet|researchgate)\b/],
+        ['docencia',/\b(teach\w*|master\w*|emba|course\w*|class\w*)\b/],
+        ['proyectos',/\b(project\w*|fund\w*)\b/],
+        ['capitulos',/\b(chapter\w*)\b/],
+        ['divulgacion',/\b(outreach|conversation|public engagement)\b/],
+        ['libros',/\b(book\w*|silent leadership|liderazgo silencioso)\b/],
+        ['publicaciones',/\b(public\w*|article\w*|search\w*|quartil\w*|doi|jcr|sjr)\b/]
+      ]:[
         ['contacto',/\b(contact\w*|correo|mail|escrib\w*)\b/],
         ['perfiles',/\b(orcid|scholar|perfil\w*|linkedin|dialnet|researchgate)\b/],
         ['docencia',/\b(docencia|master\w*|emba|curso\w*|clase\w*|ensena\w*)\b/],
