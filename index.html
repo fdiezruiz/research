@@ -405,14 +405,16 @@
     html{scroll-behavior:auto;}
   }
   /* Cuartiles de revista: sección Artículos científicos */
-  #articulos .journal-ranking{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:7px;font-size:0.78rem;color:var(--text-muted);}
-  #articulos .journal-quartile{display:inline-flex;align-items:center;justify-content:center;min-width:2.55em;padding:1px 8px;border:1px solid;border-radius:100px;font-weight:700;text-decoration:none;}
-  #articulos .journal-quartile:hover{text-decoration:underline;}
-  #articulos .journal-quartile:focus-visible{outline:2px solid var(--heading);outline-offset:3px;}
-  #articulos .journal-quartile.q1{color:#175443;background:#e8f4ec;border-color:#accdbd;}
-  #articulos .journal-quartile.q2{color:#234c70;background:#eaf1fa;border-color:#b4cadf;}
-  #articulos .journal-note{font-size:0.82rem;color:var(--text-muted);margin:0 0 22px;}
+  #articulos .journal-ranking,.spi-ranking{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:7px;font-size:0.78rem;color:var(--text-muted);}
+  #articulos .journal-quartile,.spi-ranking .journal-quartile{display:inline-flex;align-items:center;justify-content:center;min-width:2.55em;padding:1px 8px;border:1px solid;border-radius:100px;font-weight:700;text-decoration:none;}
+  #articulos .journal-quartile:hover,.spi-ranking .journal-quartile:hover{text-decoration:underline;}
+  #articulos .journal-quartile:focus-visible,.spi-ranking .journal-quartile:focus-visible{outline:2px solid var(--heading);outline-offset:3px;}
+  #articulos .journal-quartile.q1,.spi-ranking .journal-quartile.q1{color:#175443;background:#e8f4ec;border-color:#accdbd;}
+  #articulos .journal-quartile.q2,.spi-ranking .journal-quartile.q2{color:#234c70;background:#eaf1fa;border-color:#b4cadf;}
+  #articulos .journal-note,.spi-note{font-size:0.82rem;color:var(--text-muted);margin:0 0 22px;}
   #articulos .journal-quartile.q3{color:#744514;background:#fff2df;border-color:#e1c38f;}
+  .spi-ranking{margin-bottom:0;}
+  .spi-ranking .journal-quartile.q4{color:#653b52;background:#f8edf3;border-color:#d6b7c8;}
   #articulos .journal-rankings{display:flex;flex-wrap:wrap;column-gap:20px;align-items:baseline;}
   #articulos .journal-rankings .journal-ranking{max-width:100%;}
   #articulos .sjr-ranking span{font-weight:600;}
@@ -936,6 +938,7 @@
       <p class="eyebrow">Publicaciones</p>
       <h2 class="title">Capítulos de libro</h2>
       <p class="lead" style="font-size:0.98rem;">48 capítulos publicados entre 2021 y 2026 en obras colectivas. Abordan temas como el aprendizaje y el bienestar en la educación, el liderazgo, las competencias digitales y la transferencia de conocimiento.</p>
+      <p class="spi-note">Los distintivos muestran el cuartil de la editorial en la clasificación general SPI 2022. El cálculo usa el número de posiciones de su lista, española o extranjera.</p>
       <div class="entries">
 
         <div class="year-group">
@@ -943,22 +946,27 @@
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.catarata.org/libro/ciudad-de-valores_178966/" target="_blank" rel="noopener">Ciudad del esfuerzo. El trabajo bien hecho transforma el tejido urbano y social</a></p>
             <p class="entry-meta">En R. San Salvador (Ed.), <em>Ciudades de valores</em> (pp. 254–270) · Los Libros de la Catarata · ISBN 978-84-1067-540-7</p>
+            <p class="spi-ranking"><a class="journal-quartile q2" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q2 · 32/99">Q2</a><span>SPI 2022 · 32/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/pedagogias-innovadoras-en-accion-modelos-estrategias-y-practica-para-la-transformacion-educativa-9791370069476/" target="_blank" rel="noopener">From learners to teachers: a flipped classroom experience to foster autonomy and transversal competences</a></p>
             <p class="entry-meta">con Elene Igoa-Iraola y María Elena Quevedo · En G. Montes, J. Ramé, &amp; A. Forteza (Eds.), <em>Pedagogías innovadoras en acción</em> (pp. 420–437) · Dykinson · ISBN 979-13-7006-947-6</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/pedagogias-innovadoras-en-accion-modelos-estrategias-y-practica-para-la-transformacion-educativa-9791370069476/" target="_blank" rel="noopener">Active methodologies as drivers of emotional and communicative development in higher education</a></p>
             <p class="entry-meta">Elene Igoa-Iraola, con Fernando Díez y María Elena Quevedo · En G. Montes, J. Ramé, &amp; A. Forteza (Eds.), <em>Pedagogías innovadoras en acción</em> (pp. 438–453) · Dykinson · ISBN 979-13-7006-947-6</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/escenarios-contemporaneos-para-la-innovacion-educativa-9791370069483/" target="_blank" rel="noopener">Más allá de la jubilación. Continuidad, compromiso y sentido de pertenencia</a></p>
             <p class="entry-meta">María Elena Quevedo, con Fernando Díez y Elene Igoa-Iraola · En S. Díaz-Cid, R. Ramiro, &amp; N. González-Valdés (Eds.), <em>Escenarios contemporáneos de innovación educativa</em> (pp. 831–848) · Dykinson · ISBN 979-13-7006-948-3</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.catarata.org/libro/ciudad-cohesion-y-pobrezas_202834/" target="_blank" rel="noopener">Pobreza ambiental y cohesión social en las ciudades: cuando el entorno condiciona las oportunidades de desarrollo humano</a></p>
             <p class="entry-meta">con Elene Igoa-Iraola · En R. San Salvador (Ed.), <em>Ciudad, Cohesión y Pobrezas</em> (pp. 203–226) · Los Libros de la Catarata · ISBN 978-84-1067-766-1</p>
+            <p class="spi-ranking"><a class="journal-quartile q2" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q2 · 32/99">Q2</a><span>SPI 2022 · 32/99</span></p>
           </div>
         </div>
 
@@ -967,70 +975,87 @@
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/educacion-para-la-diversidad-inclusion-bienestar-y-sostenibilidad-en-contextos-emergentes/9788410706989/" target="_blank" rel="noopener">Explorando la Percepción de la Meditación en Estudiantes Universitarios: Beneficios y Desafíos en su Práctica</a></p>
             <p class="entry-meta">Elene Igoa-Iraola, con Fernando Díez y María Elena Quevedo · En <em>Educar para la Diversidad: Inclusión, Bienestar y Sostenibilidad en Contextos Emergentes</em> (pp. 551–565) · Egregius Ediciones · ISBN 978-84-1070-698-9</p>
+            <p class="spi-ranking"><a class="journal-quartile q4" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q4 · 76/99">Q4</a><span>SPI 2022 · 76/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/educacion-para-la-diversidad-inclusion-bienestar-y-sostenibilidad-en-contextos-emergentes/9788410706989/" target="_blank" rel="noopener">Mindfulness in Education: Fostering Emotional Intelligence and Classroom Engagement</a></p>
             <p class="entry-meta">con María Elena Quevedo y Elene Igoa-Iraola · En <em>Educar para la Diversidad: Inclusión, Bienestar y Sostenibilidad en Contextos Emergentes</em> (pp. 567–582) · Egregius Ediciones · ISBN 978-84-1070-698-9</p>
+            <p class="spi-ranking"><a class="journal-quartile q4" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q4 · 76/99">Q4</a><span>SPI 2022 · 76/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/educacion-para-la-diversidad-inclusion-bienestar-y-sostenibilidad-en-contextos-emergentes/9788410706989/" target="_blank" rel="noopener">La Salud Mental en alumnado universitario. Un estudio comparativo y herramientas para su regulación</a></p>
             <p class="entry-meta">María Elena Quevedo, con Fernando Díez y Elene Igoa-Iraola · En <em>Educar para la Diversidad: Inclusión, Bienestar y Sostenibilidad en Contextos Emergentes</em> (pp. 583–597) · Egregius Ediciones · ISBN 978-84-1070-698-9</p>
+            <p class="spi-ranking"><a class="journal-quartile q4" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q4 · 76/99">Q4</a><span>SPI 2022 · 76/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.sintesis.com/libro/retos-en-la-transformacion-de-los-entornos-de-aprendizaje-en-educacion-superior" target="_blank" rel="noopener">Creación de entornos de aprendizaje seguros y apreciativos. Estrategias para su puesta en práctica</a></p>
             <p class="entry-meta">María Elena Quevedo, con Fernando Díez y Elene Igoa-Iraola · En M.J. Bezanilla, S. Romero-Yesa, R. Carballedo, &amp; A. Gutiérrez (Eds.), <em>Retos en la transformación de los entornos de aprendizaje en educación superior</em> (pp. 205–215) · Editorial Síntesis · ISBN 978-84-1357-408-0</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 8/99">Q1</a><span>SPI 2022 · 8/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/arte-y-ciencia-de-la-humanidad-compartida/9791370065706/" target="_blank" rel="noopener">Empatía</a></p>
             <p class="entry-meta">con Elene Igoa · En <em>Arte y ciencia de la humanidad compartida</em> (pp. 107–122) · Dykinson · ISBN 979-13-7006-570-6 · DOI: <a class="entry-link" href="https://doi.org/10.14679/4321" target="_blank" rel="noopener">10.14679/4321</a></p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/arte-y-ciencia-de-la-humanidad-compartida/9791370065706/" target="_blank" rel="noopener">Prácticas de Humanidad Compartida</a></p>
             <p class="entry-meta">con Pedro C. Martínez-Morán y Elene Igoa · En <em>Arte y ciencia de la humanidad compartida</em> (pp. 187–188) · Dykinson · ISBN 979-13-7006-570-6 · DOI: <a class="entry-link" href="https://doi.org/10.14679/4321" target="_blank" rel="noopener">10.14679/4321</a></p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/arte-y-ciencia-de-la-humanidad-compartida/9791370065706/" target="_blank" rel="noopener">Interdependencia</a></p>
             <p class="entry-meta">con Pedro C. Martínez-Morán · En <em>Arte y ciencia de la humanidad compartida</em> (pp. 51–64) · Dykinson · ISBN 979-13-7006-570-6 · DOI: <a class="entry-link" href="https://doi.org/10.14679/4321" target="_blank" rel="noopener">10.14679/4321</a></p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.catarata.org/libro/ciudades-que-cuidan-y-cuidamos_166092/" target="_blank" rel="noopener">Cuidar el empleo, cuidar la ciudad. El impacto de relaciones laborales saludables</a></p>
             <p class="entry-meta">En M. J. Monteagudo (Ed.), <em>Ciudades que cuidan y cuidamos</em> (pp. 73–94) · Los Libros de la Catarata · ISBN 978-84-1067-431-8</p>
+            <p class="spi-ranking"><a class="journal-quartile q2" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q2 · 32/99">Q2</a><span>SPI 2022 · 32/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/el-papel-de-la-economia-la-empresa-y-el-derecho-ante-los-nuevos-entornos-globales/9791370060176/" target="_blank" rel="noopener">Building a Future Ready Maritime Workforce: Challenges and Solutions in European Talent Retention</a></p>
             <p class="entry-meta">con José Antonio Campos y José Luis del Val · En R.D. Pérez &amp; H. Rojo (Eds.), <em>El papel de la economía, la empresa y el derecho ante los nuevos entornos globales</em> (pp. 60–80) · Dykinson · ISBN 979-13-7006-017-6</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://editorial.tirant.com/es/libro/economia-derecho-gestion-y-liderazgo-una-vision-transnacional-y-emergente-ricardo-diego-perez-calle-9788410819245" target="_blank" rel="noopener">Present and Future Training Needs in the European Maritime Sector</a></p>
             <p class="entry-meta">José Antonio Campos y José Luis del Val, con Fernando Díez · En R.D. Pérez, H. Rojo, A.P. Fañanás, &amp; S.D. Palacios (Eds.), <em>Economía, Derecho, Gestión y Liderazgo: una visión transnacional y emergente</em> (pp. 191–204) · Tirant lo Blanch · ISBN 978-84-1081-924-5</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 1/99">Q1</a><span>SPI 2022 · 1/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/el-papel-de-la-economia-la-empresa-y-el-derecho-ante-los-nuevos-entornos-globales/9791370060176/" target="_blank" rel="noopener">Urgent and Emerging Skills in the European Maritime Sector: Aligning Workforce Competencies with Industry Evolution</a></p>
             <p class="entry-meta">José Luis del Val y José Antonio Campos, con Fernando Díez · En R.D. Pérez &amp; H. Rojo (Eds.), <em>El papel de la economía, la empresa y el derecho ante los nuevos entornos globales</em> (pp. 81–100) · Dykinson · ISBN 979-13-7006-017-6</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/horizontes-de-la-comunicacion-teoria-y-practica-en-la-era-digital/9791370061340/" target="_blank" rel="noopener">Customer-Oriented Leadership: Keys to Innovation in the Technology Centers in The Basque Country</a></p>
             <p class="entry-meta">con Daniel Ruiz de Olano · En S. Mayorga (Ed.), <em>Horizontes de la comunicación: teoría y práctica en la era digital</em> (pp. 363–377) · Dykinson · ISBN 979-13-7006-134-0</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/horizontes-de-la-comunicacion-teoria-y-practica-en-la-era-digital/9791370061340/" target="_blank" rel="noopener">Adaptation and Response to Changing Market Conditions in Technology Centers</a></p>
             <p class="entry-meta">Daniel Ruiz de Olano, con Fernando Díez · En S. Mayorga (Ed.), <em>Horizontes de la comunicación: teoría y práctica en la era digital</em> (pp. 555–571) · Dykinson · ISBN 979-13-7006-134-0</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/horizontes-de-la-comunicacion-teoria-y-practica-en-la-era-digital/9791370061340/" target="_blank" rel="noopener">Challenges for Achieving Market Orientation in Technological Centres</a></p>
             <p class="entry-meta">Daniel Ruiz de Olano, con Fernando Díez · En S. Mayorga (Ed.), <em>Horizontes de la comunicación: teoría y práctica en la era digital</em> (pp. 898–915) · Dykinson · ISBN 979-13-7006-134-0</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/tendencias-emergentes-en-direccion-de-empresas/9791370064273/" target="_blank" rel="noopener">Tecnologías emergentes en la formación universitaria de auditores contables en Chile</a></p>
             <p class="entry-meta">con Marjorie Coloma y Fabiola de la Costa · En F. Castelló, D. García, &amp; M. Peris (Eds.), <em>Tendencias emergentes en dirección de empresas</em> (pp. 589–609) · Dykinson · ISBN 979-13-7006-427-3</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/tendencias-emergentes-en-direccion-de-empresas/9791370064273/" target="_blank" rel="noopener">Impacto de la Inteligencia Artificial y aplicaciones ofimáticas en la gestión de PYMEs chilenas</a></p>
             <p class="entry-meta">Fabiola de la Costa y Marjorie Coloma, con Fernando Díez · En F. Castelló, D. García, &amp; M. Peris (Eds.), <em>Tendencias emergentes en dirección de empresas</em> (pp. 413–437) · Dykinson · ISBN 979-13-7006-427-3</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title">¿Amenaza u oportunidad? Ética y Empleo en la contaduría frente a la Inteligencia Artificial</p>
             <p class="entry-meta">Marjorie Coloma y Fabiola de la Costa, con Fernando Díez · En F. Castelló-Sirvent, V. Roger-Monzó, &amp; M. Peris-Ortiz (Eds.), <em>Innovación, Transformación e Inteligencia Artificial</em> (pp. 49–63) · Tirant Humanidades · ISBN 979-13-7038-515-6</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 1/99">Q1</a><span>SPI 2022 · Tirant lo Blanch · 1/99</span></p>
           </div>
         </div>
 
@@ -1039,50 +1064,62 @@
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/economia-derecho-y-empresa-ante-una-nueva-era-digitalizacion-ia-y-competitividad-en-un-entorno-global/9788411709354/" target="_blank" rel="noopener">Digital Competences of Leaders and Entrepreneurs in the Creative and Media Sector</a></p>
             <p class="entry-meta">con José Antonio Campos, José Luis del Val y Elene Igoa · En R.D. Pérez (Ed.), <em>Economía, Derecho y Empresa ante una nueva era</em> (pp. 577–595) · Dykinson · ISBN 978-84-1170-935-4</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/economia-derecho-y-empresa-ante-una-nueva-era-digitalizacion-ia-y-competitividad-en-un-entorno-global/9788411709354/" target="_blank" rel="noopener">Measuring the Digital Competences of Managers and Entrepreneurs of the Creative Industry Sector</a></p>
             <p class="entry-meta">José Luis del Val y José Antonio Campos, con Fernando Díez y Elene Igoa · En R.D. Pérez (Ed.), <em>Economía, Derecho y Empresa ante una nueva era</em> (pp. 551–576) · Dykinson · ISBN 978-84-1170-935-4</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/economia-derecho-y-empresa-ante-una-nueva-era-digitalizacion-ia-y-competitividad-en-un-entorno-global/9788411709354/" target="_blank" rel="noopener">Entrepreneurial Competences for a More Innovative "Creative and Media" Sector</a></p>
             <p class="entry-meta">José Antonio Campos y José Luis del Val, con Fernando Díez y Elene Igoa · En R.D. Pérez (Ed.), <em>Economía, Derecho y Empresa ante una nueva era</em> (pp. 528–550) · Dykinson · ISBN 978-84-1170-935-4</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/inteligencia-organizacional-comunicacion-estrategica-e-influencia-en-la-sociedad-postdigital/9788411709194/" target="_blank" rel="noopener">How Are Managing the Generational Succession Plans the Organizations of the Basque Country? Barriers and Channels</a></p>
             <p class="entry-meta">con Marta Ruiz, José María Román y Elene Igoa · En M. A. Esteban, M. A. García, R. D. Pérez, &amp; M. Conde (Eds.), <em>Inteligencia organizacional, comunicación estratégica e influencia en la sociedad postdigital</em> (pp. 96–114) · Dykinson · ISBN 978-84-1170-919-4</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/inteligencia-organizacional-comunicacion-estrategica-e-influencia-en-la-sociedad-postdigital/9788411709194/" target="_blank" rel="noopener">Estudio de las estrategias comunicativas digitales en 25 microempresas españolas del sector del bienestar</a></p>
             <p class="entry-meta">Antonia Moreno, con Fernando Díez · En M. A. Esteban, M. A. García, R. D. Pérez, &amp; M. Conde (Eds.), <em>Inteligencia organizacional, comunicación estratégica e influencia en la sociedad postdigital</em> (pp. 191–214) · Dykinson · ISBN 978-84-1170-919-4</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://drive.google.com/file/d/1AtncpA6pXV0Ja0esf_6XKx1Av1xKFZFa/view" target="_blank" rel="noopener">Creando entornos de aprendizaje seguros y abiertos a través del sistema de calma y la mirada apreciativa</a></p>
             <p class="entry-meta">con María Elena Quevedo y Elene Igoa · En Unidad de Innovación Docente, Universidad de Deusto (Ed.), <em>Retos actuales para la experiencia y entornos de enseñanza/aprendizaje en educación superior</em> (pp. 101–104) · Grupo de Comunicación Loyola–Bilbao · ISBN 978-84-271-4902-1</p>
+            <p class="spi-ranking"><a class="text-link" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener">Sin clasificación SPI 2022</a></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/13-perspectivas-del-liderazgo/9788410705944/" target="_blank" rel="noopener">Liderazgo basado en fortalezas</a></p>
             <p class="entry-meta">con Aurelio Villa · En A. Villa (Ed.), <em>13 perspectivas del Liderazgo</em> (pp. 260–280) · Dykinson · ISBN 978-84-107-0594-4 · DOI: <a class="entry-link" href="https://doi.org/10.14679/3380" target="_blank" rel="noopener">10.14679/3380</a></p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/competencias-socioemocionales-en-el-contexto-universitario/9788410700611/" target="_blank" rel="noopener">Más allá de la inteligencia: el grit como impulsor de liderazgo en estudiantes de Máster</a></p>
             <p class="entry-meta">con María Elena Quevedo y Elene Igoa-Iraola · En M. J. Cardoso (Ed.), <em>Competencias socioemocionales en el contexto universitario</em> (pp. 456–471) · Dykinson · ISBN 978-84-1070-061-1</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/competencias-socioemocionales-en-el-contexto-universitario/9788410700611/" target="_blank" rel="noopener">La inteligencia emocional y su influencia en el autoliderazgo en estudiantes del Máster</a></p>
             <p class="entry-meta">María Elena Quevedo, con Fernando Díez y Elene Igoa-Iraola · En M. J. Cardoso (Ed.), <em>Competencias socioemocionales en el contexto universitario</em> (pp. 472–487) · Dykinson · ISBN 978-84-1070-061-1</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/buenas-practicas-universitarias-para-la-mejora-del-compromiso-educativo-y-social/9788410700604/" target="_blank" rel="noopener">Análisis del rol de la inteligencia emocional en las expectativas laborales del colectivo universitario</a></p>
             <p class="entry-meta">Elene Igoa-Iraola, con Fernando Díez y María Elena Quevedo · En M. J. Cardoso (Ed.), <em>Buenas prácticas universitarias para la mejora del compromiso educativo y social</em> (pp. 773–790) · Dykinson · ISBN 978-84-1070-060-4</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.catarata.org/libro/ciudades-mas-jovenes_159361/" target="_blank" rel="noopener">Retorno del Talento Joven Expatriado</a></p>
             <p class="entry-meta">En R. San Salvador (Ed.), <em>Ciudades más jóvenes</em> (pp. 73–94) · Los Libros de la Catarata · ISBN 978-84-1067-207-9</p>
+            <p class="spi-ranking"><a class="journal-quartile q2" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q2 · 32/99">Q2</a><span>SPI 2022 · 32/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://iris.unito.it/bitstream/2318/1758450/2/euromed2020-book-of-proceedings-2020-08-31.pdf" target="_blank" rel="noopener">From Classroom to Workplace: Assessing Employment Outcomes for Graduates with ICT and Digital Skills from European Universities</a></p>
             <p class="entry-meta">José Luis del Val y Sarra Chemli, con Fernando Díez · En D. Vrontis, Y. Weber, &amp; E. Tsoukatos (Eds.), <em>Global Business Transformation in a Turbulent Era</em>, 17th Annual Conference of the EuroMed Academy of Business (pp. 125–138) · EuroMed · ISBN 978-9925-628-01-8</p>
+            <p class="spi-ranking"><a class="text-link" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener">Sin clasificación SPI 2022</a></p>
           </div>
         </div>
 
@@ -1091,42 +1128,52 @@
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.frontiersin.org/research-topics/23511/social-capital-and-well-being-of-teachers-and-principals-social-support-and-beyond" target="_blank" rel="noopener">Teachers' Well-Being, Emotions, and Motivation During Emergency Remote Teaching Due to COVID-19</a></p>
             <p class="entry-meta">E. Panadero, J. Fraile, L. Pinedo, C. Rodríguez-Hernández, E. Balerdi, con Fernando Díez · En S. Beausaert &amp; E. Kyndt (Eds.), <em>Social capital and well-being of teachers and principals</em> (pp. 20–33) · Frontiers in Psychology</p>
+            <p class="spi-ranking"><a class="journal-quartile q4" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q4 · 71/76">Q4</a><span>SPI 2022 · Frontiers · 71/76</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://doi.org/10.1007/978-3-031-14109-6_12" target="_blank" rel="noopener">Organisational and Individual Agency in Workplace Learning in the European Metal Sector</a></p>
             <p class="entry-meta">V. Kirov, A. I. Estévez-Gutierrez, I. Eléxpuru-Albizuri, con Fernando Díez, L. Villardón-Gallego y M. Aurrekoetxea-Casaus · En J. Holford, P. Boyadjieva, S. Clancy, G. Hefler, &amp; I. Studená (Eds.), <em>Lifelong Learning, Young Adults and the Challenges of Disadvantage in Europe</em> (pp. 299–323) · Palgrave MacMillan · DOI: <a class="entry-link" href="https://doi.org/10.1007/978-3-031-14109-6_12" target="_blank" rel="noopener">10.1007/978-3-031-14109-6_12</a></p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 10/76">Q1</a><span>SPI 2022 · 10/76</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/tecnofilosofia-reflexion-filosofica-inteligencia-artificial-y-ciencia-9788411701464e/" target="_blank" rel="noopener">Estudio sobre la comunicación y diseminación de Proyectos europeos en el marco de Horizonte 2020 – El caso del Barcelona Supercomputing Center</a></p>
             <p class="entry-meta">Laura Marqués y Antonia Moreno, con Fernando Díez · En M. Bermúdez &amp; A. Sánchez (Eds.), <em>Tecnofilosofía: reflexión filosófica, inteligencia artificial y ciencia</em> (pp. 531–569) · Dykinson · ISBN 978-84-1170-146-4</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/la-esfera-universitaria-hoy-retos-proyectos-de-investigacion-y-transferencia-de-conocimiento/9788411703017/" target="_blank" rel="noopener">El valor de la identificación del conocimiento clave y su transmisión en los puestos de Enseñanza Superior</a></p>
             <p class="entry-meta">con Elene Igoa, María Elena Quevedo y Daniel Lamíquiz · En T. Hidalgo, F.J. Herrero, &amp; M.C. Rodríguez (Eds.), <em>La esfera universitaria hoy</em> (pp. 1223–1244) · Dykinson · ISBN 978-84-1170-301-7</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/la-esfera-universitaria-hoy-retos-proyectos-de-investigacion-y-transferencia-de-conocimiento/9788411703017/" target="_blank" rel="noopener">The Role of the Mentoring in the Knowledge Transfer of Generational Handover in Higher Education Institutions</a></p>
             <p class="entry-meta">Elene Igoa, con Fernando Díez y María Elena Quevedo · En T. Hidalgo, F.J. Herrero, &amp; M.C. Rodríguez (Eds.), <em>La esfera universitaria hoy</em> (pp. 1183–1197) · Dykinson · ISBN 978-84-1170-301-7</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/la-esfera-universitaria-hoy-retos-proyectos-de-investigacion-y-transferencia-de-conocimiento/9788411703017/" target="_blank" rel="noopener">¿Qué ocurre en el tránsito a la jubilación? Oportunidades para el bienestar y la transmisión del conocimiento</a></p>
             <p class="entry-meta">María Elena Quevedo, con Fernando Díez y Elene Igoa · En T. Hidalgo, F.J. Herrero, &amp; M.C. Rodríguez (Eds.), <em>La esfera universitaria hoy</em> (pp. 537–552) · Dykinson · ISBN 978-84-1170-301-7</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/igualdad-de-genero-y-atencion-a-la-diversidad/9788411705417/" target="_blank" rel="noopener">Instancias efectivas del liderazgo en la vinculación con el medio en la sociedad del conocimiento</a></p>
             <p class="entry-meta">con Eva Pizarro · En L. Vega &amp; A. Bico (Eds.), <em>Igualdad de género y atención a la diversidad</em> (pp. 658–677) · Dykinson · ISBN 978-84-1170-541-7</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/caminando-hacia-la-innovacion-en-educacion-de-la-teoria-a-la-practica/9788411705424/" target="_blank" rel="noopener">Competencias emocionales en el liderazgo directivo de instituciones educativas</a></p>
             <p class="entry-meta">Eva Pizarro, con Fernando Díez · En A. Bico &amp; L. Vega (Eds.), <em>Caminando hacia la innovación en educación: de la teoría a la práctica</em> (pp. 373–391) · Dykinson · ISBN 978-84-1170-542-4</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://egregius.es/catalogo/transformando-la-educacion-la-innovacion-como-motor-de-cambio/" target="_blank" rel="noopener">New Challenges for Higher Education: The Need to Identify and Transfer Competences in the Generational Handover Processes</a></p>
             <p class="entry-meta">Elene Igoa, con Fernando Díez y María Elena Quevedo · En A. Bico &amp; L. Vega (Eds.), <em>Transformando la educación: la innovación como motor de cambio</em> (pp. 115–140) · Egregius Ediciones · ISBN 978-84-1177-032-3</p>
+            <p class="spi-ranking"><a class="journal-quartile q4" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q4 · 76/99">Q4</a><span>SPI 2022 · 76/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.sintesis.com/libro/la-formacion-integral-del-alumnado-universitario-para-responder-a-los-retos-de-la-sostenibilidad-y-la-responsabilidad-social" target="_blank" rel="noopener">El aprendizaje constructivo del alumnado desde el enfoque de la mirada apreciativa en el feedback: Herramientas para una universidad más inclusiva</a></p>
             <p class="entry-meta">M. Segú, M. Aurrekoetxea, con Fernando Díez y María Elena Quevedo · En A. García-Olalla, M. J. Bezanilla, A. Arruti, &amp; M. Aláez (Eds.), <em>La formación integral del alumnado universitario…</em> (pp. 51–59) · Editorial Síntesis · ISBN 978-84-1357-313-7</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 8/99">Q1</a><span>SPI 2022 · 8/99</span></p>
           </div>
         </div>
 
@@ -1135,18 +1182,22 @@
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.sintesis.com/educaci%C3%B3n-384/respuestas%20innovadoras%20al%20nuevo%20perfil%20del%20estudiante%20universitario-ebook-2914.html" target="_blank" rel="noopener">Emoción: el ingrediente secreto del aprendizaje</a></p>
             <p class="entry-meta">María Elena Quevedo, con Fernando Díez · En A. García-Olalla, M. J. Bezanilla, A. Arruti, &amp; M. Aláez (Eds.), <em>Respuestas innovadoras al nuevo perfil del estudiante universitario</em> (pp. 65–74) · Editorial Síntesis · ISBN 978-84-1357-078-5</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 8/99">Q1</a><span>SPI 2022 · 8/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/ecosistema-de-una-pandemia-covid-19-la-transformacion-mundial/9788413773285/" target="_blank" rel="noopener">Un análisis descriptivo de la emocionalidad y modalidades de aprendizaje en tiempo de COVID-19: apuntes sobre el anhelo y el aburrimiento</a></p>
             <p class="entry-meta">María Elena Quevedo, con Fernando Díez, M. Aurrekoetxea-Casaus y M. Segú · En B. Puebla-Martínez &amp; R. Vinader-Segura (Eds.), <em>Ecosistema de una pandemia. COVID 19, la transformación mundial</em> (pp. 1727–1750) · Dykinson · ISBN 978-84-1377-328-5</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/feminismo-digital-violencia-contra-las-mujeres-y-brecha-sexista-en-internet/9788413775890/" target="_blank" rel="noopener">De víctimas y supervivientes en Twitter: Del #yositecreo de La Manada de San Fermines al #yositecreorocio</a></p>
             <p class="entry-meta">M. Aurrekoetxea-Casaus, Pedro C. Martínez-Morán, con Fernando Díez · En T. Aránguez &amp; O. Olariu (Eds.), <em>Feminismo Digital. Violencia contra las mujeres y brecha sexista en internet</em> (pp. 731–753) · Dykinson · ISBN 978-84-1377-589-0</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
           <div class="entry">
             <p class="entry-title"><a class="entry-link" href="https://www.dykinson.com/libros/innovacion-e-investigacion-educativa-para-la-formacion-docente/9788411220231/" target="_blank" rel="noopener">Vivencias y regulación emocional: una aproximación fenomenológica a la gestión emocional de docentes universitarios en tiempos de COVID-19</a></p>
             <p class="entry-meta">con María Elena Quevedo, M. Aurrekoetxea-Casaus y M. Segú · En F. J. Hinojo, S. M. Arias, M. N. Campos, &amp; S. Pozo (Eds.), <em>Innovación e investigación educativa para la formación docente</em> (pp. 355–368) · Dykinson · ISBN 978-84-1122-023-1</p>
+            <p class="spi-ranking"><a class="journal-quartile q1" href="https://spi.csic.es/indicadores/prestigio-editorial/2022-clasificacion-general" target="_blank" rel="noopener" aria-label="SPI 2022 · Q1 · 3/99">Q1</a><span>SPI 2022 · 3/99</span></p>
           </div>
         </div>
 
@@ -2445,6 +2496,8 @@
     if(siteLanguage==='es')return;
     document.documentElement.lang=siteLanguage;
     const translations=siteBasque ? {
+  "Los distintivos muestran el cuartil de la editorial en la clasificación general SPI 2022. El cálculo usa el número de posiciones de su lista, española o extranjera.": "Bereizgarriek argitaletxearen kuartila erakusten dute SPI 2022ko sailkapen orokorrean. Kuartila kalkulatzeko, dagokion zerrendako postu kopurua hartzen da kontuan, Espainiako argitaletxeena edo atzerrikoena.",
+  "Sin clasificación SPI 2022": "SPI 2022ko sailkapenean ageri ez dena",
   "Saltar al contenido": "Joan edukira",
   "Explorar la web": "Arakatu webgunea",
   "Secciones": "Atalak",
@@ -2553,6 +2606,8 @@
   "Respuestas predefinidas. Las consultas no se envían ni se guardan.": "Erantzunak aurrez zehaztuta daude. Galderak ez dira bidaltzen edo gordetzen.",
   "¿Te ayudo?": "Laguntzarik behar?"
 } : {
+  "Los distintivos muestran el cuartil de la editorial en la clasificación general SPI 2022. El cálculo usa el número de posiciones de su lista, española o extranjera.": "Badges show the publisher’s quartile in the 2022 SPI general ranking. Quartiles are calculated using the number of ranks in the Spanish or international list, as applicable.",
+  "Sin clasificación SPI 2022": "Unranked in SPI 2022",
   "Saltar al contenido": "Skip to content",
   "Explorar la web": "Explore the site",
   "Secciones": "Sections",
@@ -2690,7 +2745,7 @@
     const textNodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
       acceptNode(node){
         const e=node.parentElement;
-        if(!e || e.closest('script,style,svg,.site-language,.entry:not(#proyectos .entry)') && !e.closest('.publication-source')) return NodeFilter.FILTER_REJECT;
+        if(!e || e.closest('script,style,svg,.site-language,.entry:not(#proyectos .entry)') && !e.closest('.publication-source,.spi-ranking')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
