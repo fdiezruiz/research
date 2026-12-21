@@ -634,6 +634,7 @@
     <nav class="site-language" aria-label="Idioma de la página">
       <a href="./" hreflang="es" lang="es" aria-current="page">Español</a>
       <a href="?lang=en" hreflang="en" lang="en">English</a>
+      <a href="?lang=eu" hreflang="eu" lang="eu">Euskara</a>
     </nav>
 
 
@@ -2387,14 +2388,52 @@
 <script>
 
   // Both languages use the same publication and project records.
-  const siteEnglish = new URLSearchParams(location.search).get('lang') === 'en';
-  const siteText = (es,en) => siteEnglish ? en : es;
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  const siteLanguage = ['en','eu'].includes(requestedLanguage) ? requestedLanguage : 'es';
+  const siteEnglish = siteLanguage === 'en';
+  const siteBasque = siteLanguage === 'eu';
+  const basqueUI = {
+  "Copiar referencia": "Kopiatu erreferentzia",
+  "Copiar referencia: ": "Kopiatu erreferentzia: ",
+  "Referencia copiada": "Erreferentzia kopiatuta",
+  "Referencia copiada al portapapeles.": "Erreferentzia arbelean kopiatu da.",
+  "No se encontraron publicaciones. Prueba otra búsqueda o borra algún filtro.": "Ez da argitalpenik aurkitu. Saiatu beste bilaketa batekin edo kendu iragazkiren bat.",
+  " de ": " / ",
+  " publicación": " argitalpen",
+  " publicaciones": " argitalpen",
+  "Libro": "Liburua",
+  "Capítulo de libro": "Liburu-kapitulua",
+  "Artículo científico": "Artikulu zientifikoa",
+  "Artículo de difusión": "Dibulgazio-artikulua",
+  "Busca por título, autor o año. En los artículos científicos puedes filtrar por cuartil JCR o SJR.": "Bilatu izenburuaren, egilearen edo urtearen arabera. Artikulu zientifikoak JCRko edo SJRko kuartilaren arabera iragaz ditzakezu.",
+  "Abrir buscador": "Ireki bilatzailea",
+  "Ver artículos científicos": "Ikusi artikulu zientifikoak",
+  "Aquí tienes los libros publicados y de próxima aparición, incluido Liderazgo silencioso.": "Hemen daude argitaratutako liburuak eta laster argitaratuko direnak, besteak beste Liderazgo silencioso.",
+  "Ver libros": "Ikusi liburuak",
+  "Consulta los másteres, el Executive MBA y los programas de formación en liderazgo.": "Ikusi masterrak, Executive MBA eta lidergoari buruzko prestakuntza-programak.",
+  "Ver docencia": "Ikusi irakaskuntza",
+  "En esta sección encontrarás los proyectos de investigación y sus importes.": "Atal honetan ikerketa-proiektuak eta haien zenbatekoak aurkituko dituzu.",
+  "Ver proyectos": "Ikusi proiektuak",
+  "Aquí están los perfiles académicos, de universidad y de divulgación.": "Hemen aurkituko dituzu ikertzaile-profilak, unibertsitateetako profilak eta dibulgazio-hedabideetarako estekak.",
+  "Ver perfiles": "Ikusi profilak",
+  "Puedes escribir a Fernando por correo electrónico.": "Posta elektronikoz jar zaitezke Fernandorekin harremanetan.",
+  "Abrir correo": "Ireki posta elektronikoa",
+  "Ir a la portada": "Joan hasierako orrira",
+  "Consulta los artículos de divulgación y sus medios de publicación.": "Ikusi dibulgazio-artikuluak eta zein hedabidetan argitaratu diren.",
+  "Ver divulgación": "Ikusi dibulgazio-artikuluak",
+  "Consulta el listado de capítulos en obras colectivas.": "Ikusi lan kolektiboetan argitaratutako kapituluen zerrenda.",
+  "Ver capítulos": "Ikusi kapituluak",
+  "No reconozco esa pregunta. Prueba uno de los temas sugeridos o busca directamente en las publicaciones.": "Ez dut galdera ulertu. Aukeratu gaietako bat edo erabili argitalpenen bilatzailea.",
+  "Copia la referencia seleccionada:": "Kopiatu hautatutako erreferentzia:",
+  "Cerrar": "Itxi"
+};
+  const siteText = (es,en) => siteBasque ? (basqueUI[es] ?? es) : siteEnglish ? en : es;
   (() => {
     const switcher=document.querySelector('.site-language');
     function updateLanguageLinks(){
       for(const link of switcher.querySelectorAll('a')){
         const url=new URL(location.href);
-        if(link.hreflang==='en') url.searchParams.set('lang','en');
+        if(link.hreflang!=='es') url.searchParams.set('lang',link.hreflang);
         else url.searchParams.delete('lang');
         link.href=url.href;
       }
@@ -2402,10 +2441,118 @@
     updateLanguageLinks();
     addEventListener('hashchange',updateLanguageLinks);
     switcher.querySelector('[aria-current]').removeAttribute('aria-current');
-    switcher.querySelector(siteEnglish?'[hreflang="en"]':'[hreflang="es"]').setAttribute('aria-current','page');
-    if(!siteEnglish)return;
-    document.documentElement.lang='en';
-    const translations={
+    switcher.querySelector('[hreflang="'+siteLanguage+'"]').setAttribute('aria-current','page');
+    if(siteLanguage==='es')return;
+    document.documentElement.lang=siteLanguage;
+    const translations=siteBasque ? {
+  "Saltar al contenido": "Joan edukira",
+  "Explorar la web": "Arakatu webgunea",
+  "Secciones": "Atalak",
+  "Sobre mí": "Niri buruz",
+  "Docencia": "Irakaskuntza",
+  "Buscar publicaciones": "Bilatu argitalpenak",
+  "Libros": "Liburuak",
+  "Capítulos de libro": "Liburu-kapituluak",
+  "Artículos científicos": "Artikulu zientifikoak",
+  "Artículos de difusión": "Dibulgazio-artikuluak",
+  "Congresos": "Biltzarrak",
+  "Proyectos de investigación": "Ikerketa-proiektuak",
+  "Universidad de Deusto": "Deustuko Unibertsitatea",
+  "Liderazgo, recursos humanos y comportamiento organizacional": "Lidergoa, giza baliabideak eta antolaketa-portaera",
+  "Profesor titular · Universidad de Deusto": "Irakasle titularra · Deustuko Unibertsitatea",
+  "Investigo y enseño sobre liderazgo, gestión de personas y comportamiento organizacional.": "Lidergoa, pertsonen kudeaketa eta antolaketa-portaera ikertzen eta irakasten ditut.",
+  "Publicaciones": "Argitalpenak",
+  "Contacto": "Harremanetarako",
+  "Destacados": "Nabarmenduak",
+  "Próximo libro · Plataforma Editorial": "Laster argitaratzekoa · Plataforma Editorial",
+  "Ver ficha del libro ↗": "Ikusi liburuaren fitxa ↗",
+  "Artículo científico": "Artikulu zientifikoa",
+  "El liderazgo silencioso de Amancio Ortega ↗": "Amancio Ortegaren lidergo isila ↗",
+  "Cuando el silencio no significa que se lidere bien ↗": "Isiltasunak ez du beti lidergo ona adierazten ↗",
+  "Bienvenida": "Ongi etorri",
+  "Doctor en Educación, MBA-Executive y licenciado en Psicología y Pedagogía por la Universidad de Deusto. Profesor Titular en la Facultad de Educación y Deporte, donde imparte docencia en la Escuela de Doctorado y en los másteres de Recursos Humanos de Deusto Business School y de ICADE Business School (Universidad Pontificia Comillas, Madrid).": "Hezkuntzan doktorea naiz, Executive MBA titulua dut eta Psikologian eta Pedagogian lizentziaduna naiz, Deustuko Unibertsitatean. Hezkuntza eta Kirol Fakultateko irakasle titularra naiz. Doktoretza Eskolan eta Deusto Business Schooleko eta ICADE Business Schooleko (Comillasko Unibertsitate Pontifizioa, Madril) giza baliabideetako masterretan ematen ditut eskolak.",
+  "Ver programas de docencia": "Ikusi irakaskuntza-programak",
+  "Investigador Principal del equipo ERLA (Education, Regulated Learning & Assessment), mis líneas de trabajo giran en torno al liderazgo, la gestión de personas y el comportamiento organizacional, con especial interés en el relevo generacional, la inteligencia emocional y el bienestar docente. Colaboro habitualmente con medios de divulgación como The Conversation y el World Economic Forum.": "ERLA (Education, Regulated Learning & Assessment) taldeko ikertzaile nagusia naiz. Lidergoa, pertsonen kudeaketa eta antolaketa-portaera ikertzen ditut. Bereziki interesatzen zaizkit belaunaldi-erreleboa, adimen emozionala eta irakasleen ongizatea. Ohiko kolaboratzailea naiz The Conversation eta World Economic Forum bezalako dibulgazio-hedabideetan.",
+  "Profesor Titular de la Universidad de Deusto": "Deustuko Unibertsitateko irakasle titularra",
+  "Director de la Agencia para la Promoción y Gestión de la Investigación (DEIKER-OTRI) y de Publicaciones, Universidad de Deusto (2004–2023)": "Deustuko Unibertsitateko Ikerketa Sustatzeko eta Kudeatzeko Agentziako (DEIKER-OTRI) eta Argitalpenetako zuzendaria (2004–2023)",
+  "Director Adjunto de la Fundación Deusto (2002–2024)": "Deustu Fundazioko zuzendari laguntzailea (2002–2024)",
+  "Fundador de la incubadora de empresas de base tecnológica DeustoKabi y director del programa de emprendizaje INGENIO": "Oinarri teknologikoko enpresentzako DeustoKabi haztegiaren sortzailea eta INGENIO ekintzailetza-programaren zuzendaria",
+  "Sexenio de investigación reconocido por la CNEAI (2015–2020)": "CNEAIk aitortutako sei urteko ikerketa-aldia (2015–2020)",
+  "Acreditado como Profesor Agregado (UNIBASQ) y Profesor Contratado Doctor (ANECA)": "Profesor Agregado (UNIBASQ) eta Profesor Contratado Doctor (ANECA) akreditazioak",
+  "artículos científicos": "artikulu zientifiko",
+  "capítulos de libro": "liburu-kapitulu",
+  "libros publicados": "liburu argitaratu",
+  "proyectos de investigación": "ikerketa-proiektu",
+  "congresos y comunicaciones": "biltzar eta komunikazio",
+  "artículos de divulgación": "dibulgazio-artikulu",
+  "860+ citas en Google Scholar": "860tik gora aipamen Google Scholar-en",
+  "Perfiles y enlaces": "Profilak eta estekak",
+  "Accesos a mis perfiles de investigación, páginas institucionales y medios de divulgación.": "Nire ikertzaile-profiletarako, erakundeen webguneetarako eta dibulgazio-hedabideetarako estekak.",
+  "Investigación": "Ikerketa",
+  "Universidades y web personal": "Unibertsitateak eta webgune pertsonala",
+  "Divulgación y redes": "Dibulgazioa eta sareak",
+  "SciProfiles · Contribuciones": "SciProfiles · Ekarpenak",
+  "Deusto · Perfil investigador": "Deustu · Ikertzaile-profila",
+  "Comillas · Perfil docente": "Comillas · Irakasle-profila",
+  "Página personal": "Webgune pertsonala",
+  "Actividad académica": "Jarduera akademikoa",
+  "Imparto clases de comportamiento organizacional, gestión emocional, liderazgo y desarrollo del talento en másteres y otros programas de formación.": "Masterretan eta bestelako prestakuntza-programetan, antolaketa-portaera, kudeaketa emozionala, lidergoa eta talentuaren garapena irakasten ditut.",
+  "Másteres y Executive MBA": "Masterrak eta Executive MBA",
+  "Máster Universitario en Recursos Humanos": "Giza Baliabideetako Unibertsitate Masterra",
+  "Gestión emocional": "Kudeaketa emozionala",
+  "Máster Universitario en Relaciones Internacionales y Diplomacia Empresarial": "Nazioarteko Harremanak eta Enpresa Diplomazia Unibertsitate Masterra",
+  "Programas de liderazgo": "Lidergo-programak",
+  "Curso Líderes": "Líderes ikastaroa",
+  "Programa de formación en liderazgo ignaciano": "Lidergo ignaziarrari buruzko prestakuntza-programa",
+  "Jesuitas · Provincia de España": "Jesuitak · Espainiako Probintzia",
+  "Consulta libros, capítulos, artículos científicos y de divulgación en un solo lugar.": "Bilatu liburuak, liburu-kapituluak, artikulu zientifikoak eta dibulgazio-artikuluak leku berean. Argitalpenen izenburuak jatorrizko hizkuntzan ageri dira.",
+  "Título, autor o año": "Izenburua, egilea edo urtea",
+  "Tipo": "Mota",
+  "Todos los tipos": "Mota guztiak",
+  "Cuartil JCR": "JCRko kuartila",
+  "Cuartil SJR": "SJRko kuartila",
+  "Cualquiera": "Edozein",
+  "Los filtros JCR y SJR se aplican a artículos científicos y usan el cuartil de la revista en 2025, no el año del artículo.": "JCR eta SJR iragazkiak artikulu zientifikoetarako dira: aldizkariaren 2025eko kuartila hartzen dute kontuan, ez artikulua argitaratu zen urtekoa.",
+  "Limpiar filtros": "Garbitu iragazkiak",
+  "Ver más resultados": "Ikusi emaitza gehiago",
+  "Ver listados completos:": "Ikusi zerrenda osoak:",
+  "Capítulos": "Kapituluak",
+  "Difusión": "Dibulgazioa",
+  "16 títulos publicados o de próxima aparición. La selección reúne obras sobre liderazgo, gestión de personas e innovación, junto a libros de educación en valores, autoestima y convivencia.": "16 liburu, argitaratuak edo laster argitaratzekoak. Hautaketan lidergoari, pertsonen kudeaketari eta berrikuntzari buruzko lanak daude, baita balioetan hezteari, autoestimuari eta bizikidetzari buruzkoak ere.",
+  "48 capítulos publicados entre 2021 y 2026 en obras colectivas. Abordan temas como el aprendizaje y el bienestar en la educación, el liderazgo, las competencias digitales y la transferencia de conocimiento.": "2021etik 2026ra lan kolektiboetan argitaratutako 48 kapitulu. Besteak beste, hezkuntzako ikaskuntza eta ongizatea, lidergoa, gaitasun digitalak eta ezagutzaren transferentzia lantzen dituzte.",
+  "49 artículos publicados entre 1996 y 2026 en revistas indexadas en JCR, Scopus y Dialnet, con más de 860 citas en Google Scholar.": "JCRn, Scopusen eta Dialneten indexatutako aldizkarietan 1996tik 2026ra argitaratutako 49 artikulu. Google Scholar-en 860tik gora aipamen dituzte.",
+  "Los distintivos indican los cuartiles de la revista en JCR y SJR (SCImago), ambos de 2025, no el cuartil del año de publicación del artículo. En SJR se muestra el mejor cuartil entre sus categorías. Cada distintivo enlaza a su fuente.": "Bereizgarriek aldizkariaren 2025eko JCRko eta SJRko (SCImago) kuartilak adierazten dituzte, ez artikulua argitaratu zen urtekoak. SJRn, aldizkariak bere kategorietan duen kuartilik onena ageri da. Bereizgarri bakoitzak iturrirako esteka du.",
+  "Indizados en Journal Citation Reports (JCR), SCImago Journal & Country Rank (Scopus) y Dialnet, la mayoría en cuartiles Q1–Q2 en áreas de Management, Education, Psychology y Nursing.": "Journal Citation Reports-en (JCR), SCImago Journal & Country Rank-en (Scopus) eta Dialneten indexatuta daude. Gehienak Q1 eta Q2 kuartiletan daude, kudeaketaren, hezkuntzaren, psikologiaren eta erizaintzaren arloetan.",
+  "102 piezas de divulgación publicadas entre 2019 y 2026, principalmente en The Conversation, además de El Correo, El Diario Vasco, Ideal, Capital Humano, Revista Española de Defensa, Educaweb, TELOS, Innova y The European Business Review.": "2019tik 2026ra argitaratutako 102 dibulgazio-artikulu, batez ere The Conversation-en, baina baita El Correo, El Diario Vasco, Ideal, Capital Humano, Revista Española de Defensa, Educaweb, TELOS, Innova eta The European Business Review hedabideetan ere.",
+  "Sin fecha": "Datarik gabe",
+  "¿Tienes más piezas que añadir? Pásame los títulos y enlaces y los sumo a esta lista.": "Zerrendan zerbait falta bada, bidali izenburuak eta estekak, eta gehituko ditut.",
+  "Consultar el sumario del número": "Ikusi zenbakiaren aurkibidea",
+  "Actividad científica": "Ikerketa-jarduera",
+  "76 comunicaciones en congresos nacionales e internacionales entre 2012 y 2026, ordenadas de más reciente a más antigua.": "2012tik 2026ra nazioko eta nazioarteko biltzarretan aurkeztutako 76 komunikazio, berrienetik zaharrenera ordenatuta.",
+  "Listado no exhaustivo — el registro completo está disponible en el": "Zerrenda ez da osoa. Erregistro osoa hemen dago:",
+  "portal de investigación de la Universidad de Deusto": "Deustuko Unibertsitateko ikerketa-ataria",
+  "El listado recoge": "Zerrenda honetan",
+  "34 proyectos": "34 proiektu",
+  "sobre liderazgo y seguridad, educación, innovación y transferencia de conocimiento, entre otros temas. Los importes indicados suman": "daude, besteak beste lidergoari eta segurtasunari, hezkuntzari, berrikuntzari eta ezagutzaren transferentziari buruzkoak. Adierazitako zenbatekoak, guztira:",
+  "2.688.002,45 €": "2 688 002,45 €",
+  "En curso": "Abian",
+  "Finalizados en 2025 y 2026": "2025ean eta 2026an amaituak",
+  "Trayectoria previa": "Aurreko proiektuak",
+  "Listado no exhaustivo, verificado a partir de los certificados de participación en proyectos de investigación emitidos por el Vicerrectorado de Investigación de la Universidad de Deusto. La suma toma el importe principal que figura en cada ficha. No incluye los presupuestos globales de ADT4Blue y LeaderSHIP, que se indican aparte.": "Zerrenda ez da osoa. Deustuko Unibertsitateko Ikerketako Errektoreordetzak emandako partaidetza-ziurtagirien bidez egiaztatu da. Guztizkoa kalkulatzeko, fitxa bakoitzeko zenbateko nagusia hartu da. ADT4Blue eta LeaderSHIP proiektuen aurrekontu orokorrak aparte ageri dira, eta ez dira guztizkoan sartu.",
+  "Fechas de finalización contrastadas con": "Amaiera-datak egiaztatzeko iturriak:",
+  "el consorcio de ADT4Blue": "ADT4Blue proiektuaren partzuergoa",
+  "Volver al inicio ↑": "Itzuli hasierara ↑",
+  "Página elaborada a partir de fuentes públicas (Universidad de Deusto, Dialnet, Google Scholar, The Conversation). Si detectas algún dato desactualizado o quieres ampliar cualquier sección, dímelo y lo corrijo.": "Webgune hau iturri publikoetan oinarrituta egin da (Deustuko Unibertsitatea, Dialnet, Google Scholar eta The Conversation). Daturen bat zaharkituta badago edo atal bat osatu nahi baduzu, jakinarazi, eta eguneratuko dut.",
+  "Asistente de la web": "Webguneko laguntzailea",
+  "Encuentra lo que buscas": "Aurkitu bila zabiltzana",
+  "Hola. Puedo orientarte por la web de Fernando. Elige un tema o escribe una pregunta breve.": "Kaixo! Fernandoren webgunean nahi duzuna aurkitzen lagunduko dizut. Aukeratu gai bat edo idatzi galdera labur bat.",
+  "Proyectos": "Proiektuak",
+  "Perfiles": "Profilak",
+  "Tu pregunta": "Zure galdera",
+  "Enviar": "Bidali",
+  "Respuestas predefinidas. Las consultas no se envían ni se guardan.": "Erantzunak aurrez zehaztuta daude. Galderak ez dira bidaltzen edo gordetzen.",
+  "¿Te ayudo?": "Laguntzarik behar?"
+} : {
   "Saltar al contenido": "Skip to content",
   "Explorar la web": "Explore the site",
   "Secciones": "Sections",
@@ -2514,7 +2661,19 @@
   "Respuestas predefinidas. Las consultas no se envían ni se guardan.": "Preset answers. Questions are neither sent nor stored.",
   "¿Te ayudo?": "Need help?"
 };
-    const attributes={
+    const attributes=siteBasque ? {
+  "Secciones de la página": "Orriaren atalak",
+  "Presentación": "Aurkezpena",
+  "Retrato de Fernando Díez Ruiz": "Fernando Díez Ruizen erretratua",
+  "Buscar en el catálogo de publicaciones": "Bilatu argitalpenen katalogoan",
+  "Ej.: liderazgo 2026": "Adib.: lidergoa 2026",
+  "Resultados": "Emaitzak",
+  "Asistente de la web": "Webguneko laguntzailea",
+  "Cerrar el asistente": "Itxi laguntzailea",
+  "Temas sugeridos": "Gai iradokiak",
+  "Ej.: ¿Cómo contacto?": "Adib.: Nola jar naiteke harremanetan?",
+  "Idioma de la página": "Orriaren hizkuntza"
+} : {
   "Secciones de la página": "Page sections",
   "Presentación": "Introduction",
   "Retrato de Fernando Díez Ruiz": "Portrait of Fernando Díez Ruiz",
@@ -2549,12 +2708,26 @@
     });
     document.querySelectorAll('.journal-quartile[aria-label]').forEach(link=>{
       const label=link.getAttribute('aria-label');
-      const en=label.replace(/^(Q[1-4]) en /,'$1 in ')
+      const translated=siteBasque
+        ? label.replace(/^(Q[1-4]) en (JCR|SJR) (\d{4})/,'$3eko $2: $1')
+          .replace('mejor cuartil de la revista','aldizkariaren kuartilik onena')
+          .replace('Consultar SCImago','Ikusi SCImago').replace('Consultar la fuente','Ikusi iturria')
+        : label.replace(/^(Q[1-4]) en /,'$1 in ')
         .replace('mejor cuartil de la revista','journal’s highest quartile')
         .replace('Consultar SCImago','View SCImago').replace('Consultar la fuente','View the source');
-      link.setAttribute('aria-label',en);
+      link.setAttribute('aria-label',translated);
     });
-    const projectTranslations=[
+    const projectTranslations=siteBasque ? [
+      ['financiación total del proyecto','proiektuaren finantzaketa osoa'],
+      ['equipo de investigación reconocido','ikerketa-talde aitortua'],
+      ['Comisión Europea','Europako Batzordea'],
+      ['Ministerio de Defensa','Defentsa Ministerioa'],
+      ['Ministerio de Ciencia e Innovación','Zientzia eta Berrikuntza Ministerioa'],
+      ['Gobierno Vasco, Departamento de Educación','Eusko Jaurlaritza, Hezkuntza Saila'],
+      ['Gobierno Vasco','Eusko Jaurlaritza'],
+      ['Diputación Foral de Bizkaia','Bizkaiko Foru Aldundia'],
+      ['grupo Liderazgo y Servicio(s) para la Generación de Valor Social','Lidergoa eta zerbitzua gizarte-balioa sortzeko ikerketa-taldea']
+    ] : [
       ['financiación total del proyecto','total project funding'],
       ['equipo de investigación reconocido','recognised research team'],
       ['colaborador en la parte experimental','contributor to the experimental work'],
@@ -2572,12 +2745,22 @@
     document.querySelectorAll('#proyectos .entry-meta').forEach(p=>{
       let value=p.textContent;
       for(const [es,en] of projectTranslations)value=value.replaceAll(es,en);
-      value=value.replace(/(^| · )IP (?=[A-ZÁÉÍÓÚ])/g,'$1PI ');
+      value=value.replace(/(^| · )IP (?=[A-ZÁÉÍÓÚ])/g,siteBasque?'$1Ikertzaile nagusia: ':'$1PI ');
+      if(siteBasque){
+        const months={enero:'urtarrila',febrero:'otsaila',marzo:'martxoa',abril:'apirila',mayo:'maiatza',junio:'ekaina',julio:'uztaila',agosto:'abuztua',septiembre:'iraila',octubre:'urria',noviembre:'azaroa',diciembre:'abendua'};
+        const stems={enero:'urtarril',febrero:'otsail',marzo:'martxo',abril:'apiril',mayo:'maiatz',junio:'ekain',julio:'uztail',agosto:'abuztu',septiembre:'irail',octubre:'urri',noviembre:'azaro',diciembre:'abendu'};
+        const from={enero:'urtarriletik',febrero:'otsailetik',marzo:'martxotik',abril:'apiriletik',mayo:'maiatzetik',junio:'ekainetik',julio:'uztailetik',agosto:'abuztutik',septiembre:'irailetik',octubre:'urritik',noviembre:'azarotik',diciembre:'abendutik'};
+        const to={enero:'urtarrilera',febrero:'otsailera',marzo:'martxora',abril:'apirilera',mayo:'maiatzera',junio:'ekainera',julio:'uztailera',agosto:'abuztura',septiembre:'irailera',octubre:'urrira',noviembre:'azarora',diciembre:'abendura'};
+        value=value.replace(/\b([a-z]+) (\d{4})–([a-z]+) (\d{4})\b/g,(all,a,year,b,end)=>from[a]&&to[b]?year+'eko '+from[a]+' '+end+'ko '+to[b]:all);
+        value=value.replace(/\b([a-z]+)–([a-z]+) (\d{4})\b/g,(all,a,b,year)=>from[a]&&to[b]?year+'ko '+from[a]+' '+to[b]:all);
+        value=value.replace(/\b([a-z]+) (\d{4})\b/g,(all,a,year)=>stems[a]?year+'ko '+months[a]:all);
+        value=value.replace(/\d{1,3}(?:\.\d{3})+(?:,\d{2})?(?= €)/g,amount=>amount.replaceAll('.','\u00a0'));
+      }
       p.textContent=value;
     });
     const projectNote=document.querySelector('#proyectos > p.muted:not([style])');
     if(projectNote) Array.from(projectNote.childNodes).forEach(n=>{
-      if(n.nodeType===Node.TEXT_NODE && n.nodeValue.trim()==='y')n.nodeValue=n.nodeValue.replace('y','and');
+      if(n.nodeType===Node.TEXT_NODE && n.nodeValue.trim()==='y')n.nodeValue=n.nodeValue.replace('y',siteBasque?'eta':'and');
     });
   })();
 
@@ -2794,7 +2977,16 @@
     }
     function recognize(raw){
       const text=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-      const rules=siteEnglish?[
+      const rules=siteBasque?[
+        ['contacto',/\b(harreman\w*|kontakt\w*|posta\w*|email\w*|idatzi\w*)\b/],
+        ['perfiles',/\b(profil\w*|orcid|scholar|linkedin|dialnet|researchgate)\b/],
+        ['docencia',/\b(irakas\w*|master\w*|emba|ikastar\w*|eskola\w*)\b/],
+        ['proyectos',/\b(proiektu\w*|finantza\w*)\b/],
+        ['capitulos',/\b(kapitulu\w*)\b/],
+        ['divulgacion',/\b(dibulgazio\w*|conversation)\b/],
+        ['libros',/\b(liburu\w*|argitaletx\w*|lidergo isila)\b/],
+        ['publicaciones',/\b(argitalpen\w*|artikulu\w*|bilat\w*|kuartil\w*|doi|jcr|sjr)\b/]
+      ]:siteEnglish?[
         ['contacto',/\b(contact\w*|e?mail|reach|write)\b/],
         ['perfiles',/\b(profile\w*|orcid|scholar|linkedin|dialnet|researchgate)\b/],
         ['docencia',/\b(teach\w*|master\w*|emba|course\w*|class\w*)\b/],
