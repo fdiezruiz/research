@@ -166,14 +166,14 @@
   }
   .sidebar-foot{
     display:flex;
-    flex-wrap:nowrap;
-    gap:8px;
+    flex-wrap:wrap;
+    gap:6px;
     padding-top:28px;
     margin-top:28px;
     border-top:1px solid var(--border);
-    overflow-x:auto;
   }
   .sidebar-foot a{
+    --profile-color:#1f3d63;
     width:32px;height:32px;
     flex-shrink:0;
     display:flex;align-items:center;justify-content:center;
@@ -181,9 +181,22 @@
     border-radius:50%;
     color:var(--text-muted);
     text-decoration:none;
-    transition:border-color .15s, color .15s;
+    transition:background-color .15s, border-color .15s, color .15s;
   }
-  .sidebar-foot a:hover{border-color:var(--accent); color:var(--accent);}
+  .sidebar-foot a[aria-label="Google Scholar"]{--profile-color:#1a5fc3;}
+  .sidebar-foot a[aria-label="ResearchGate"]{--profile-color:#087759;}
+  .sidebar-foot a[aria-label="Academia.edu"]{--profile-color:#463f77;}
+  .sidebar-foot a[aria-label="Dialnet"]{--profile-color:#b52f37;}
+  .sidebar-foot a[aria-label="LinkedIn"]{--profile-color:#0a66c2;}
+  .sidebar-foot a[aria-label="X (Twitter)"]{--profile-color:#171717;}
+  .sidebar-foot a:is(:hover,:focus-visible){
+    background-color:var(--profile-color);
+    border-color:var(--profile-color);
+    color:#fff;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sidebar-foot a{transition:none;}
+  }
   .sidebar-foot svg{width:16px;height:16px;fill:currentColor;}
 
   main{
