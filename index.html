@@ -575,7 +575,7 @@
   .guide-note{margin:8px 0 0;font-size:.72rem;color:var(--text-muted)}
   @media(max-width:550px){.site-guide{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}.guide-content{padding:11px 12px}}
 
-  .site-language{display:flex;justify-content:flex-end;gap:4px;margin:0 0 16px}
+  .site-language{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin:0 0 16px}
   .site-language a{display:inline-flex;align-items:center;min-height:44px;padding:5px 13px;border:1px solid var(--border);border-radius:8px;color:var(--heading);text-decoration:none;font-size:.86rem;font-weight:600;background:#fff}
   .site-language a:hover{text-decoration:underline;border-color:var(--accent-2)}
   .site-language a[aria-current="page"]{background:var(--heading);border-color:var(--heading);color:#fff}
@@ -637,6 +637,7 @@
       <a href="./" hreflang="es" lang="es" aria-current="page">Español</a>
       <a href="?lang=en" hreflang="en" lang="en">English</a>
       <a href="?lang=eu" hreflang="eu" lang="eu">Euskara</a>
+      <a href="?lang=fr" hreflang="fr" lang="fr">Français</a>
     </nav>
 
 
@@ -2438,11 +2439,47 @@
 
 <script>
 
-  // Both languages use the same publication and project records.
+  // All languages use the same publication and project records.
   const requestedLanguage = new URLSearchParams(location.search).get('lang');
-  const siteLanguage = ['en','eu'].includes(requestedLanguage) ? requestedLanguage : 'es';
+  const siteLanguage = ['en','eu','fr'].includes(requestedLanguage) ? requestedLanguage : 'es';
   const siteEnglish = siteLanguage === 'en';
   const siteBasque = siteLanguage === 'eu';
+  const siteFrench = siteLanguage === 'fr';
+  const frenchUI = {
+  "Copiar referencia": "Copier la référence",
+  "Copiar referencia: ": "Copier la référence : ",
+  "Referencia copiada": "Référence copiée",
+  "Referencia copiada al portapapeles.": "La référence a été copiée dans le presse-papiers.",
+  "No se encontraron publicaciones. Prueba otra búsqueda o borra algún filtro.": "Aucune publication trouvée. Essayez une autre recherche ou effacez un filtre.",
+  " de ": " sur ",
+  " publicación": " publication",
+  " publicaciones": " publications",
+  "Libro": "Livre",
+  "Capítulo de libro": "Chapitre d’ouvrage",
+  "Artículo científico": "Article scientifique",
+  "Artículo de difusión": "Article de vulgarisation",
+  "Busca por título, autor o año. En los artículos científicos puedes filtrar por cuartil JCR o SJR.": "Recherchez par titre, auteur ou année. Les articles scientifiques peuvent être filtrés par quartile JCR ou SJR.",
+  "Abrir buscador": "Ouvrir la recherche",
+  "Ver artículos científicos": "Voir les articles scientifiques",
+  "Aquí tienes los libros publicados y de próxima aparición, incluido Liderazgo silencioso.": "Découvrez les livres publiés et à paraître, dont Liderazgo silencioso.",
+  "Ver libros": "Voir les livres",
+  "Consulta los másteres, el Executive MBA y los programas de formación en liderazgo.": "Consultez les masters, l’Executive MBA et les programmes de formation au leadership.",
+  "Ver docencia": "Voir les enseignements",
+  "En esta sección encontrarás los proyectos de investigación y sus importes.": "Cette rubrique présente les projets de recherche et les montants de financement indiqués.",
+  "Ver proyectos": "Voir les projets",
+  "Aquí están los perfiles académicos, de universidad y de divulgación.": "Retrouvez les profils de recherche, les pages universitaires et les médias de vulgarisation.",
+  "Ver perfiles": "Voir les profils",
+  "Puedes escribir a Fernando por correo electrónico.": "Vous pouvez écrire à Fernando par e-mail.",
+  "Abrir correo": "Écrire un e-mail",
+  "Ir a la portada": "Aller à l’accueil",
+  "Consulta los artículos de divulgación y sus medios de publicación.": "Retrouvez les articles de vulgarisation et les médias dans lesquels ils ont paru.",
+  "Ver divulgación": "Voir les articles de vulgarisation",
+  "Consulta el listado de capítulos en obras colectivas.": "Consultez la liste des chapitres parus dans des ouvrages collectifs.",
+  "Ver capítulos": "Voir les chapitres",
+  "No reconozco esa pregunta. Prueba uno de los temas sugeridos o busca directamente en las publicaciones.": "Je n’ai pas reconnu cette question. Choisissez un thème proposé ou utilisez la recherche de publications.",
+  "Copia la referencia seleccionada:": "Copiez la référence sélectionnée :",
+  "Cerrar": "Fermer"
+};
   const basqueUI = {
   "Copiar referencia": "Kopiatu erreferentzia",
   "Copiar referencia: ": "Kopiatu erreferentzia: ",
@@ -2478,7 +2515,7 @@
   "Copia la referencia seleccionada:": "Kopiatu hautatutako erreferentzia:",
   "Cerrar": "Itxi"
 };
-  const siteText = (es,en) => siteBasque ? (basqueUI[es] ?? es) : siteEnglish ? en : es;
+  const siteText = (es,en) => siteFrench ? (frenchUI[es] ?? es) : siteBasque ? (basqueUI[es] ?? es) : siteEnglish ? en : es;
   (() => {
     const switcher=document.querySelector('.site-language');
     function updateLanguageLinks(){
@@ -2495,7 +2532,117 @@
     switcher.querySelector('[hreflang="'+siteLanguage+'"]').setAttribute('aria-current','page');
     if(siteLanguage==='es')return;
     document.documentElement.lang=siteLanguage;
-    const translations=siteBasque ? {
+    const translations=siteFrench ? {
+  "Los distintivos muestran el cuartil de la editorial en la clasificación general SPI 2022. El cálculo usa el número de posiciones de su lista, española o extranjera.": "Les pastilles indiquent le quartile de la maison d’édition dans le classement général SPI 2022. Le calcul tient compte du nombre de places dans la liste correspondante, espagnole ou étrangère.",
+  "Sin clasificación SPI 2022": "Non classé dans le SPI 2022",
+  "Saltar al contenido": "Aller au contenu",
+  "Explorar la web": "Explorer le site",
+  "Secciones": "Rubriques",
+  "Sobre mí": "À propos",
+  "Docencia": "Enseignement",
+  "Buscar publicaciones": "Rechercher des publications",
+  "Libros": "Livres",
+  "Capítulos de libro": "Chapitres d’ouvrage",
+  "Artículos científicos": "Articles scientifiques",
+  "Artículos de difusión": "Articles de vulgarisation",
+  "Congresos": "Colloques",
+  "Proyectos de investigación": "Projets de recherche",
+  "Universidad de Deusto": "Université de Deusto",
+  "Liderazgo, recursos humanos y comportamiento organizacional": "Leadership, ressources humaines et comportement organisationnel",
+  "Profesor titular · Universidad de Deusto": "Enseignant-chercheur titulaire · Université de Deusto",
+  "Investigo y enseño sobre liderazgo, gestión de personas y comportamiento organizacional.": "Mes activités d’enseignement et de recherche portent sur le leadership, la gestion des personnes et le comportement organisationnel.",
+  "Publicaciones": "Publications",
+  "Contacto": "Contact",
+  "Destacados": "À la une",
+  "Próximo libro · Plataforma Editorial": "À paraître · Plataforma Editorial",
+  "Ver ficha del libro ↗": "Voir la fiche du livre ↗",
+  "Artículo científico": "Article scientifique",
+  "El liderazgo silencioso de Amancio Ortega ↗": "Le leadership silencieux d’Amancio Ortega ↗",
+  "Cuando el silencio no significa que se lidere bien ↗": "Quand le silence ne signifie pas que l’on dirige bien ↗",
+  "Bienvenida": "Bienvenue",
+  "Doctor en Educación, MBA-Executive y licenciado en Psicología y Pedagogía por la Universidad de Deusto. Profesor Titular en la Facultad de Educación y Deporte, donde imparte docencia en la Escuela de Doctorado y en los másteres de Recursos Humanos de Deusto Business School y de ICADE Business School (Universidad Pontificia Comillas, Madrid).": "Je suis titulaire d’un doctorat en sciences de l’éducation, d’un Executive MBA et de diplômes en psychologie et en pédagogie de l’Université de Deusto. Enseignant-chercheur titulaire à la Faculté d’éducation et de sport, j’interviens à l’École doctorale ainsi que dans les masters en ressources humaines de Deusto Business School et d’ICADE Business School (Université pontificale de Comillas, Madrid).",
+  "Ver programas de docencia": "Voir les programmes d’enseignement",
+  "Formo parte del equipo de investigación «Liderazgo y Servicio(s) para la Generación de Valor Social» de la Universidad de Deusto. Mis líneas de trabajo giran en torno al liderazgo, la gestión de personas y el comportamiento organizacional, con especial interés en el relevo generacional, la inteligencia emocional y el bienestar docente. Colaboro habitualmente con medios de divulgación como The Conversation y el World Economic Forum.": "Je fais partie de l’équipe de recherche « Liderazgo y Servicio(s) para la Generación de Valor Social » à l’Université de Deusto. Mes travaux portent sur le leadership, la gestion des personnes et le comportement organisationnel, avec un intérêt particulier pour le renouvellement des générations, l’intelligence émotionnelle et le bien-être du personnel enseignant. Je contribue régulièrement à des médias de vulgarisation comme The Conversation et le Forum économique mondial.",
+  "Profesor Titular de la Universidad de Deusto": "Enseignant-chercheur titulaire à l’Université de Deusto",
+  "Director de la Agencia para la Promoción y Gestión de la Investigación (DEIKER-OTRI) y de Publicaciones, Universidad de Deusto (2004–2023)": "Directeur de l’Agence de promotion et de gestion de la recherche (DEIKER-OTRI) et des publications de l’Université de Deusto (2004–2023)",
+  "Director Adjunto de la Fundación Deusto (2002–2024)": "Directeur adjoint de la Fondation Deusto (2002–2024)",
+  "Fundador de la incubadora de empresas de base tecnológica DeustoKabi y director del programa de emprendizaje INGENIO": "Fondateur de DeustoKabi, incubateur d’entreprises technologiques, et directeur du programme d’entrepreneuriat INGENIO",
+  "Sexenio de investigación reconocido por la CNEAI (2015–2020)": "Période de six ans d’activité de recherche reconnue par la CNEAI (2015–2020)",
+  "Acreditado como Profesor Agregado (UNIBASQ) y Profesor Contratado Doctor (ANECA)": "Accrédité comme Profesor Agregado (UNIBASQ) et Profesor Contratado Doctor (ANECA)",
+  "artículos científicos": "articles scientifiques",
+  "capítulos de libro": "chapitres d’ouvrage",
+  "libros publicados": "livres publiés",
+  "proyectos de investigación": "projets de recherche",
+  "congresos y comunicaciones": "colloques et communications",
+  "artículos de divulgación": "articles de vulgarisation",
+  "Más de 1.000 citas en Google Scholar": "Plus de 1 000 citations sur Google Scholar",
+  "Perfiles y enlaces": "Profils et liens",
+  "Accesos a mis perfiles de investigación, páginas institucionales y medios de divulgación.": "Mes profils de recherche, les pages institutionnelles et les médias de vulgarisation.",
+  "Investigación": "Recherche",
+  "Universidades y web personal": "Universités et site personnel",
+  "Divulgación y redes": "Vulgarisation et réseaux",
+  "SciProfiles · Contribuciones": "SciProfiles · Contributions",
+  "Deusto · Perfil investigador": "Deusto · Profil de recherche",
+  "Comillas · Perfil docente": "Comillas · Profil d’enseignant",
+  "Página personal": "Site personnel",
+  "Actividad académica": "Activité universitaire",
+  "Imparto clases de comportamiento organizacional, gestión emocional, liderazgo y desarrollo del talento en másteres y otros programas de formación.": "J’enseigne le comportement organisationnel, la gestion des émotions, le leadership et le développement des talents dans des masters et d’autres programmes de formation.",
+  "Másteres y Executive MBA": "Masters et Executive MBA",
+  "Máster Universitario en Recursos Humanos": "Master universitaire en ressources humaines",
+  "Gestión emocional": "Gestion des émotions",
+  "Máster Universitario en Relaciones Internacionales y Diplomacia Empresarial": "Master universitaire en relations internationales et diplomatie d’entreprise",
+  "Programas de liderazgo": "Programmes de leadership",
+  "Curso Líderes": "Formation au leadership « Líderes »",
+  "Programa de formación en liderazgo ignaciano": "Programme de formation au leadership ignatien",
+  "Jesuitas · Provincia de España": "Jésuites · Province d’Espagne",
+  "Consulta libros, capítulos, artículos científicos y de divulgación en un solo lugar.": "Retrouvez au même endroit les livres, chapitres, articles scientifiques et articles de vulgarisation. Les titres sont conservés dans leur langue d’origine.",
+  "Título, autor o año": "Titre, auteur ou année",
+  "Tipo": "Type",
+  "Todos los tipos": "Tous les types",
+  "Cuartil JCR": "Quartile JCR",
+  "Cuartil SJR": "Quartile SJR",
+  "Cualquiera": "Tous",
+  "Los filtros JCR y SJR se aplican a artículos científicos y usan el cuartil de la revista en 2025, no el año del artículo.": "Les filtres JCR et SJR s’appliquent aux articles scientifiques. Ils utilisent le quartile de la revue en 2025, et non celui de l’année de publication de l’article.",
+  "Limpiar filtros": "Effacer les filtres",
+  "Ver más resultados": "Afficher plus de résultats",
+  "Ver listados completos:": "Voir les listes complètes :",
+  "Capítulos": "Chapitres",
+  "Difusión": "Vulgarisation",
+  "16 títulos publicados o de próxima aparición. La selección reúne obras sobre liderazgo, gestión de personas e innovación, junto a libros de educación en valores, autoestima y convivencia.": "16 ouvrages publiés ou à paraître. Cette sélection réunit des ouvrages sur le leadership, la gestion des personnes et l’innovation, ainsi que sur l’éducation aux valeurs, l’estime de soi et le vivre-ensemble.",
+  "48 capítulos publicados entre 2021 y 2026 en obras colectivas. Abordan temas como el aprendizaje y el bienestar en la educación, el liderazgo, las competencias digitales y la transferencia de conocimiento.": "48 chapitres publiés entre 2021 et 2026 dans des ouvrages collectifs. Ils abordent notamment l’apprentissage et le bien-être dans l’éducation, le leadership, les compétences numériques et le transfert de connaissances.",
+  "49 artículos publicados entre 1996 y 2026 en revistas indexadas en JCR, Scopus y Dialnet. Mi perfil en Google Scholar supera las 1.000 citas.": "49 articles publiés entre 1996 et 2026 dans des revues indexées dans JCR, Scopus et Dialnet. Mon profil Google Scholar totalise plus de 1 000 citations.",
+  "Los distintivos indican los cuartiles de la revista en JCR y SJR (SCImago), ambos de 2025, no el cuartil del año de publicación del artículo. En SJR se muestra el mejor cuartil entre sus categorías. Cada distintivo enlaza a su fuente.": "Les pastilles indiquent les quartiles de la revue en 2025 selon JCR et SJR (SCImago), et non les quartiles de l’année de publication de l’article. Pour SJR, le meilleur quartile de la revue, toutes catégories confondues, est affiché. Chaque pastille renvoie à sa source.",
+  "Indizados en Journal Citation Reports (JCR), SCImago Journal & Country Rank (Scopus) y Dialnet, la mayoría en cuartiles Q1–Q2 en áreas de Management, Education, Psychology y Nursing.": "Indexés dans Journal Citation Reports (JCR), SCImago Journal & Country Rank (Scopus) et Dialnet, pour la plupart dans des revues classées Q1 ou Q2 en gestion, en sciences de l’éducation, en psychologie ou en sciences infirmières.",
+  "102 artículos de divulgación publicados entre 2019 y 2026, con más de 1.000.000 de lecturas en conjunto. Se publicaron principalmente en The Conversation, además de El Correo, El Diario Vasco, Ideal, Capital Humano, Revista Española de Defensa, Educaweb, TELOS, Innova y The European Business Review.": "102 articles de vulgarisation publiés entre 2019 et 2026, qui totalisent plus de 1 000 000 de lectures. Ils sont parus principalement dans The Conversation, mais aussi dans El Correo, El Diario Vasco, Ideal, Capital Humano, Revista Española de Defensa, Educaweb, TELOS, Innova et The European Business Review.",
+  "Sin fecha": "Sans date",
+  "¿Tienes más piezas que añadir? Pásame los títulos y enlaces y los sumo a esta lista.": "Une publication manque à la liste ? Envoyez-moi son titre et son lien pour que je puisse l’ajouter.",
+  "Consultar el sumario del número": "Consulter le sommaire du numéro",
+  "Actividad científica": "Activité scientifique",
+  "76 comunicaciones en congresos nacionales e internacionales entre 2012 y 2026, ordenadas de más reciente a más antigua.": "76 communications présentées lors de colloques nationaux et internationaux entre 2012 et 2026, de la plus récente à la plus ancienne.",
+  "Listado no exhaustivo — el registro completo está disponible en el": "Liste non exhaustive. Retrouvez la liste complète sur le",
+  "portal de investigación de la Universidad de Deusto": "portail de la recherche de l’Université de Deusto",
+  "El listado recoge": "Cette liste recense",
+  "34 proyectos": "34 projets",
+  "sobre liderazgo y seguridad, educación, innovación y transferencia de conocimiento, entre otros temas. Los importes indicados suman": "portant notamment sur le leadership et la sécurité, l’éducation, l’innovation et le transfert de connaissances. Les montants indiqués totalisent",
+  "2.688.002,45 €": "2 688 002,45 €",
+  "En curso": "En cours",
+  "Finalizados en 2025 y 2026": "Achevés en 2025 et 2026",
+  "Trayectoria previa": "Projets antérieurs",
+  "Listado no exhaustivo, verificado a partir de los certificados de participación en proyectos de investigación emitidos por el Vicerrectorado de Investigación de la Universidad de Deusto. La suma toma el importe principal que figura en cada ficha. No incluye los presupuestos globales de ADT4Blue y LeaderSHIP, que se indican aparte.": "Cette liste non exhaustive a été vérifiée à l’aide des attestations de participation aux projets délivrées par le vice-rectorat à la recherche de l’Université de Deusto. Le total additionne le montant principal indiqué dans chaque fiche. Il n’inclut pas les budgets globaux d’ADT4Blue et de LeaderSHIP, présentés séparément.",
+  "Fechas de finalización contrastadas con": "Dates de fin vérifiées auprès de",
+  "el consorcio de ADT4Blue": "l’équipe du consortium ADT4Blue",
+  "Volver al inicio ↑": "Haut de page ↑",
+  "Página elaborada a partir de fuentes públicas (Universidad de Deusto, Dialnet, Google Scholar, The Conversation). Si detectas algún dato desactualizado o quieres ampliar cualquier sección, dímelo y lo corrijo.": "Ce site s’appuie sur des sources publiques (Université de Deusto, Dialnet, Google Scholar et The Conversation). Si vous repérez une information obsolète ou souhaitez compléter une rubrique, signalez-le-moi et je la mettrai à jour.",
+  "Asistente de la web": "Assistant du site",
+  "Encuentra lo que buscas": "Trouvez ce que vous cherchez",
+  "Hola. Puedo orientarte por la web de Fernando. Elige un tema o escribe una pregunta breve.": "Bonjour. Je peux vous aider à vous orienter sur le site de Fernando. Choisissez un thème ou posez une question courte.",
+  "Proyectos": "Projets",
+  "Perfiles": "Profils",
+  "Tu pregunta": "Votre question",
+  "Enviar": "Envoyer",
+  "Respuestas predefinidas. Las consultas no se envían ni se guardan.": "Les réponses sont prédéfinies. Les questions ne sont ni transmises ni enregistrées.",
+  "¿Te ayudo?": "Besoin d’aide ?"
+} : siteBasque ? {
   "Los distintivos muestran el cuartil de la editorial en la clasificación general SPI 2022. El cálculo usa el número de posiciones de su lista, española o extranjera.": "Bereizgarriek argitaletxearen kuartila erakusten dute SPI 2022ko sailkapen orokorrean. Kuartila kalkulatzeko, dagokion zerrendako postu kopurua hartzen da kontuan, Espainiako argitaletxeena edo atzerrikoena.",
   "Sin clasificación SPI 2022": "SPI 2022ko sailkapenean ageri ez dena",
   "Saltar al contenido": "Joan edukira",
@@ -2716,7 +2863,19 @@
   "Respuestas predefinidas. Las consultas no se envían ni se guardan.": "Preset answers. Questions are neither sent nor stored.",
   "¿Te ayudo?": "Need help?"
 };
-    const attributes=siteBasque ? {
+    const attributes=siteFrench ? {
+  "Secciones de la página": "Rubriques de la page",
+  "Presentación": "Présentation",
+  "Retrato de Fernando Díez Ruiz": "Portrait de Fernando Díez Ruiz",
+  "Buscar en el catálogo de publicaciones": "Rechercher dans le catalogue des publications",
+  "Ej.: liderazgo 2026": "Ex. : liderazgo 2026",
+  "Resultados": "Résultats",
+  "Asistente de la web": "Assistant du site",
+  "Cerrar el asistente": "Fermer l’assistant",
+  "Temas sugeridos": "Thèmes proposés",
+  "Ej.: ¿Cómo contacto?": "Ex. : comment prendre contact ?",
+  "Idioma de la página": "Langue de la page"
+} : siteBasque ? {
   "Secciones de la página": "Orriaren atalak",
   "Presentación": "Aurkezpena",
   "Retrato de Fernando Díez Ruiz": "Fernando Díez Ruizen erretratua",
@@ -2763,7 +2922,11 @@
     });
     document.querySelectorAll('.journal-quartile[aria-label]').forEach(link=>{
       const label=link.getAttribute('aria-label');
-      const translated=siteBasque
+      const translated=siteFrench
+        ? label.replace(/^(Q[1-4]) en (JCR|SJR) (\d{4})/,'$2 $3 : $1')
+          .replace('mejor cuartil de la revista','meilleur quartile de la revue')
+          .replace('Consultar SCImago','Consulter SCImago').replace('Consultar la fuente','Consulter la source')
+        : siteBasque
         ? label.replace(/^(Q[1-4]) en (JCR|SJR) (\d{4})/,'$3eko $2: $1')
           .replace('mejor cuartil de la revista','aldizkariaren kuartilik onena')
           .replace('Consultar SCImago','Ikusi SCImago').replace('Consultar la fuente','Ikusi iturria')
@@ -2772,7 +2935,19 @@
         .replace('Consultar SCImago','View SCImago').replace('Consultar la fuente','View the source');
       link.setAttribute('aria-label',translated);
     });
-    const projectTranslations=siteBasque ? [
+    const projectTranslations=siteFrench ? [
+      ['financiación total del proyecto','financement total du projet'],
+      ['equipo de investigación reconocido','équipe de recherche reconnue'],
+      ['Comisión Europea','Commission européenne'],
+      ['Ministerio de Defensa','Ministère de la Défense'],
+      ['Ministerio de Ciencia e Innovación','Ministère de la Science et de l’Innovation'],
+      ['Gobierno Vasco, Departamento de Educación','Gouvernement basque, Département de l’éducation'],
+      ['Gobierno Vasco/Eusko Jaurlaritza','Gouvernement basque'],
+      ['Gobierno Vasco','Gouvernement basque'],
+      ['Diputación Foral de Bizkaia','Conseil provincial de Biscaye'],
+      ['grupo Liderazgo y Servicio(s) para la Generación de Valor Social','équipe « Liderazgo y Servicio(s) para la Generación de Valor Social »'],
+      [' · con ',' · avec '], [' y equipo',' et son équipe'], [' y ',' et ']
+    ] : siteBasque ? [
       ['financiación total del proyecto','proiektuaren finantzaketa osoa'],
       ['equipo de investigación reconocido','ikerketa-talde aitortua'],
       ['Comisión Europea','Europako Batzordea'],
@@ -2800,7 +2975,13 @@
     document.querySelectorAll('#proyectos .entry-meta').forEach(p=>{
       let value=p.textContent;
       for(const [es,en] of projectTranslations)value=value.replaceAll(es,en);
-      value=value.replace(/(^| · )IP (?=[A-ZÁÉÍÓÚ])/g,siteBasque?'$1Ikertzaile nagusia: ':'$1PI ');
+      value=value.replace(/(^| · )IP (?=[A-ZÁÉÍÓÚ])/g,siteFrench?'$1Responsable scientifique : ':siteBasque?'$1Ikertzaile nagusia: ':'$1PI ');
+      if(siteFrench){
+        const months={enero:'janvier',febrero:'février',marzo:'mars',abril:'avril',mayo:'mai',junio:'juin',julio:'juillet',agosto:'août',septiembre:'septembre',octubre:'octobre',noviembre:'novembre',diciembre:'décembre'};
+        value=value.replace(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/g,month=>months[month]);
+        value=value.replace('(IP)','(responsable scientifique)');
+        value=value.replace(/\d+(?:\.\d{3})*(?:,\d{2})? ?€/g,amount=>amount.replaceAll('.','\u202f').replace(/ ?€$/,'\u00a0€'));
+      }
       if(siteBasque){
         const months={enero:'urtarrila',febrero:'otsaila',marzo:'martxoa',abril:'apirila',mayo:'maiatza',junio:'ekaina',julio:'uztaila',agosto:'abuztua',septiembre:'iraila',octubre:'urria',noviembre:'azaroa',diciembre:'abendua'};
         const stems={enero:'urtarril',febrero:'otsail',marzo:'martxo',abril:'apiril',mayo:'maiatz',junio:'ekain',julio:'uztail',agosto:'abuztu',septiembre:'irail',octubre:'urri',noviembre:'azaro',diciembre:'abendu'};
@@ -2815,7 +2996,7 @@
     });
     const projectNote=document.querySelector('#proyectos > p.muted:not([style])');
     if(projectNote) Array.from(projectNote.childNodes).forEach(n=>{
-      if(n.nodeType===Node.TEXT_NODE && n.nodeValue.trim()==='y')n.nodeValue=n.nodeValue.replace('y',siteBasque?'eta':'and');
+      if(n.nodeType===Node.TEXT_NODE && n.nodeValue.trim()==='y')n.nodeValue=n.nodeValue.replace('y',siteFrench?'et':siteBasque?'eta':'and');
     });
   })();
 
@@ -3048,7 +3229,16 @@
     }
     function recognize(raw){
       const text=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-      const rules=siteBasque?[
+      const rules=siteFrench?[
+        ['contacto',/\b(contact\w*|courriel\w*|ecrire|e?mail)\b/],
+        ['perfiles',/\b(profil\w*|orcid|scholar|linkedin|dialnet|researchgate)\b/],
+        ['docencia',/\b(enseign\w*|master\w*|emba|cours|formation\w*)\b/],
+        ['proyectos',/\b(projet\w*|financ\w*)\b/],
+        ['capitulos',/\b(chapitre\w*)\b/],
+        ['divulgacion',/\b(vulgarisation|conversation)\b/],
+        ['libros',/\b(livre\w*|ouvrage\w*|leadership silencieux|liderazgo silencioso)\b/],
+        ['publicaciones',/\b(publication\w*|article\w*|recherch\w*|quartil\w*|doi|jcr|sjr|spi)\b/]
+      ]:siteBasque?[
         ['contacto',/\b(harreman\w*|kontakt\w*|posta\w*|email\w*|idatzi\w*)\b/],
         ['perfiles',/\b(profil\w*|orcid|scholar|linkedin|dialnet|researchgate)\b/],
         ['docencia',/\b(irakas\w*|master\w*|emba|ikastar\w*|eskola\w*)\b/],
